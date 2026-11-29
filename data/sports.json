@@ -1,19 +1,6 @@
 {
- "updated": "2026-11-28T20:07:40.583Z",
+ "updated": "2026-11-29T07:31:04.215Z",
  "events": [
-  {
-   "id": "nhl_2026020422",
-   "cat": "sports",
-   "title": "Blues vs. Capitals",
-   "date": "2026-11-28",
-   "time": "18:00:00",
-   "venue": "Enterprise Center",
-   "city": "St. Louis, MO",
-   "icon": "🏒",
-   "price": null,
-   "url": "https://www.nhl.com/blues/tickets",
-   "source": "NHL schedule"
-  },
   {
    "id": "nhl_2026020446",
    "cat": "sports",
