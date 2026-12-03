@@ -1,19 +1,6 @@
 {
- "updated": "2026-12-02T02:37:59.075Z",
+ "updated": "2026-12-03T07:27:56.537Z",
  "events": [
-  {
-   "id": "nhl_2026020446",
-   "cat": "sports",
-   "title": "Blues vs. Penguins",
-   "date": "2026-12-02",
-   "time": "19:00:00",
-   "venue": "Enterprise Center",
-   "city": "St. Louis, MO",
-   "icon": "🏒",
-   "price": null,
-   "url": "https://www.nhl.com/blues/tickets",
-   "source": "NHL schedule"
-  },
   {
    "id": "nhl_2026020461",
    "cat": "sports",
