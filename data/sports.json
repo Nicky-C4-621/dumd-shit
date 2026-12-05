@@ -1,19 +1,6 @@
 {
- "updated": "2026-12-04T20:53:21.371Z",
+ "updated": "2026-12-05T07:50:45.382Z",
  "events": [
-  {
-   "id": "nhl_2026020461",
-   "cat": "sports",
-   "title": "Blues vs. Blackhawks",
-   "date": "2026-12-04",
-   "time": "19:00:00",
-   "venue": "Enterprise Center",
-   "city": "St. Louis, MO",
-   "icon": "🏒",
-   "price": null,
-   "url": "https://www.nhl.com/blues/tickets",
-   "source": "NHL schedule"
-  },
   {
    "id": "nhl_2026020477",
    "cat": "sports",
