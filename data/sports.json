@@ -1,19 +1,6 @@
 {
- "updated": "2026-12-08T18:32:01.077Z",
+ "updated": "2026-12-09T11:28:02.404Z",
  "events": [
-  {
-   "id": "nhl_2026020491",
-   "cat": "sports",
-   "title": "Blues vs. Avalanche",
-   "date": "2026-12-08",
-   "time": "19:00:00",
-   "venue": "Enterprise Center",
-   "city": "St. Louis, MO",
-   "icon": "🏒",
-   "price": null,
-   "url": "https://www.nhl.com/blues/tickets",
-   "source": "NHL schedule"
-  },
   {
    "id": "nhl_2026020530",
    "cat": "sports",
