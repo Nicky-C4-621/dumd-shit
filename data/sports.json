@@ -1,19 +1,6 @@
 {
- "updated": "2026-12-15T13:58:19.832Z",
+ "updated": "2026-12-16T08:36:41.426Z",
  "events": [
-  {
-   "id": "nhl_2026020542",
-   "cat": "sports",
-   "title": "Blues vs. Jets",
-   "date": "2026-12-15",
-   "time": "19:00:00",
-   "venue": "Enterprise Center",
-   "city": "St. Louis, MO",
-   "icon": "🏒",
-   "price": null,
-   "url": "https://www.nhl.com/blues/tickets",
-   "source": "NHL schedule"
-  },
   {
    "id": "nhl_2026020614",
    "cat": "sports",
