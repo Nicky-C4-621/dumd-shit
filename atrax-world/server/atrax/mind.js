@@ -263,6 +263,7 @@ export class Mind {
       trigger: summarizeTrigger(trigger),
       brain: brain.kind,
       model: trace.model,
+      promptVersion: brain.promptVersion ?? null,
       effort: brain.kind === 'claude' ? effort : null,
       perception: { user: userTurn, facts },
       retrievalQuery: query,
@@ -635,6 +636,7 @@ export class Mind {
       const entry = this.study.write({
         type: 'reflection',
         model: out.model,
+        promptVersion: brain.promptVersion ?? null,
         thoughts: out.thoughts,
         result: r,
         refusal: !!out.refusal,

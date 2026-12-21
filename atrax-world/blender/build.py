@@ -79,8 +79,8 @@ def build():
     }
     roots.update(architecture.build_all(city, masonry, masonry_n, hammered))
     roots.update(props.build_all(city, masonry, masonry_n))
-    # Lay the assets out in a row so the .blend is pleasant to browse; the
-    # client reads each root's children, never the root's own position.
+    # Every root sits at the origin (the client places copies itself and
+    # ignores the root's own transform); hm_index keeps the build order.
     for i, (name, root) in enumerate(roots.items()):
         root.location = core.to_bl((0, 0, 0))
         root["hm_index"] = i

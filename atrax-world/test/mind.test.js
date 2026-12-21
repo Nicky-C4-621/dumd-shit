@@ -53,6 +53,7 @@ test('speech nearby reaches Claude as framed perception, and a tool call speaks 
 
   const entry = app.study.recent(1)[0];
   assert.equal(entry.brain, 'claude');
+  assert.match(entry.promptVersion, /^[0-9a-f]{12}$/);
   assert.equal(entry.actions[0].tool, 'say');
   assert.deepEqual(entry.thoughts, ['Weighing whether to say.']);
   assert.ok(entry.costUsd > 0);
@@ -106,6 +107,7 @@ test('an API error falls back to the dormant brain and opens the circuit breaker
   assert.equal(client.calls.length, 1);
   const entry = app.study.recent(1)[0];
   assert.equal(entry.brain, 'dormant');
+  assert.equal(entry.promptVersion, null, 'scripted moments carry no prompt version');
   assert.equal(entry.error.status, 529);
   assert.equal(app.world.chatHistory.at(-1).atrax, true, 'the dormant armour still answers, labelled as such');
   assert.equal(app.mind.activeBrainKind, 'dormant', 'no more API calls until the breaker closes');

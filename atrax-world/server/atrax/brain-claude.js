@@ -6,6 +6,7 @@
 // We own the loop (Messages API, manual tool loop) rather than a hosted agent
 // because a game character needs tight latency control, server-side validation
 // of every action, and a complete record of each step for the study.
+import crypto from 'node:crypto';
 import Anthropic from '@anthropic-ai/sdk';
 import { validateInput } from './tools.js';
 
@@ -50,6 +51,9 @@ export class ClaudeBrain {
     this.persona = persona;
     this.tools = tools;
     this.kind = 'claude';
+    // Which exact prompt and tool set produced a moment: logged with each one so
+    // study results can be tied to the persona and content they came from.
+    this.promptVersion = crypto.createHash('sha256').update(JSON.stringify({ persona, tools })).digest('hex').slice(0, 12);
   }
 
   _base(effort) {

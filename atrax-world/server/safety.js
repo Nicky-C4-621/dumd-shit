@@ -24,7 +24,7 @@ export function defang(text) {
 }
 
 // Minimal, deliberately small blocklist for slurs/threat spam. Real deployments
-// should add a proper moderation classifier (see docs/RESEARCH.md, safety section).
+// should add a proper moderation classifier (see the safety section of reports/Atrax AI virtual world research.md).
 const BLOCK = [/\bkys\b/i, /\bkill\s+yourself\b/i];
 export function isBlocked(text) {
   return BLOCK.some((re) => re.test(text));

@@ -11,7 +11,7 @@ fixed coordinates, so these models leave room for those pieces:
   shop       front at z=2; window 5.5 x 2.6 centred (-0.8, 2.2); door at x=3.1;
              sign 6 x 1.2 at (0, 5.6); a display bay behind the glass for the keeper
   home       back wall inner face z=-2.8; open front at z=+3; furniture spots
-             match HOME_SPOTS in scene.js
+             match MODEL_SPOTS in scene.js
   well       the client's glowing cable rings it at r=1.75, y=0.9
 """
 import math
