@@ -273,7 +273,8 @@ export class World {
       const dz = a.target.z - a.z;
       const d = Math.hypot(dx, dz);
       const stopAt = a.target.followId ? 3.2 : 0.6;
-      if (d <= stopAt) {
+      // (with a little slack: stepping to exactly stopAt can land a rounding error short)
+      if (d <= stopAt + 1e-6) {
         const arrived = a.target;
         a.target = null;
         if (a.status === 'walking') a.status = 'idle';

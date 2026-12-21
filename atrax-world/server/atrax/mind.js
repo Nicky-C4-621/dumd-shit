@@ -27,6 +27,10 @@ export class Mind {
     this.dormant = dormant;
     this.extraTools = extraTools; // [{ definition, handler }]
     this.now = now;
+    // How far Atrax hears ordinary speech (its name carries anywhere) and sees.
+    // Senses come from the world content (content/world.json "atrax").
+    this.hearingRadius = this.cfg.hearingRadius ?? world.content?.atrax?.hearingRadius ?? 26;
+    this.sightRadius = this.cfg.sightRadius ?? world.content?.atrax?.sightRadius ?? 45;
 
     this.busy = false;
     this.queue = [];
@@ -88,9 +92,9 @@ export class Mind {
 
   _onSpeech({ player, text, distToAtrax, mentionsAtrax }) {
     this.lastPlayerActivity = this.now();
-    const hears = distToAtrax <= this.cfg.hearingRadius || mentionsAtrax;
+    const hears = distToAtrax <= this.hearingRadius || mentionsAtrax;
     if (!hears) return;
-    const far = distToAtrax > this.cfg.hearingRadius;
+    const far = distToAtrax > this.hearingRadius;
     this.memory.add({
       kind: 'dialogue',
       text: far
@@ -324,7 +328,7 @@ export class Mind {
       const d = Math.hypot(p.x - a.x, p.z - a.z);
       const known = this.memory.records.filter((r) => r.who?.includes(p.name) && r.kind === 'dialogue').length;
       const desc = `${p.name}, ${Math.round(d)}m ${bearing(a, p)}, ${w.describePosition(p.x, p.z)}; arrived ${ago(t - p.joinedAt)}; ${known ? `you have exchanged ${known} lines with them before` : 'no conversation with them on record'}`;
-      if (d <= this.cfg.sightRadius) nearby.push(desc);
+      if (d <= this.sightRadius) nearby.push(desc);
       else elsewhere.push(`${p.name} (${w.describePosition(p.x, p.z)})`);
     }
     const places = w.landmarks

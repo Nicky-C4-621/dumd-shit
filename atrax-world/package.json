@@ -8,7 +8,7 @@
   "scripts": {
     "start": "node server/index.js",
     "dev": "node --watch server/index.js",
-    "test": "node --test test/",
+    "test": "node --test \"test/**/*.test.js\"",
     "assets": "python3 blender/build.py",
     "assets:preview": "python3 blender/build.py --preview blender/previews"
   },
