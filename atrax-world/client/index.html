@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Hollowmere · the vigil of Atrax</title>
+    <link rel="stylesheet" href="/style.css" />
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "/vendor/three/build/three.module.js",
+          "three/addons/": "/vendor/three/examples/jsm/"
+        }
+      }
+    </script>
+  </head>
+  <body>
+    <div id="scene"></div>
+
+    <!-- Entry: name, AI disclosure, consent -->
+    <div id="join" class="overlay">
+      <div class="card">
+        <h1>HOLLOWMERE</h1>
+        <p class="tag">A drowned necropolis-city where the dead still broadcast.</p>
+        <p>
+          Somewhere in the rain, before a cathedral of static saints, a knight in black iron keeps a vigil.
+          <strong>Atrax is an AI character, powered by Claude</strong>, Anthropic's AI. It remembers, reflects and changes over time.
+        </p>
+        <form id="joinForm" autocomplete="off">
+          <label>Your name, traveller
+            <input id="name" maxlength="20" minlength="2" required placeholder="e.g. Vesper" />
+          </label>
+          <label class="check">
+            <input type="checkbox" id="consent" required />
+            <span>I am 18 or older. I understand that Atrax is an AI and that what I say in Hollowmere is logged for an open study of AI memory, identity and mind.</span>
+          </label>
+          <label class="check">
+            <input type="checkbox" id="sound" checked />
+            <span>Ambient sound (rain, drone, bells)</span>
+          </label>
+          <details>
+            <summary>Observer key (optional)</summary>
+            <input id="observerKey" type="password" placeholder="Unlocks the Mind Observatory if the host set one" />
+          </details>
+          <button type="submit">Pass through the Ashen Gate</button>
+          <p id="joinError" class="error" role="alert"></p>
+        </form>
+        <p class="hint">WASD or arrows to move · drag to look · Enter to speak · O for the Mind Observatory · M for sound</p>
+      </div>
+    </div>
+
+    <!-- HUD -->
+    <div id="hud" hidden>
+      <div id="topbar">
+        <span id="worldName">HOLLOWMERE</span>
+        <span id="weather"></span>
+        <span id="count"></span>
+        <span id="atraxStatus" title="State of Atrax's mind"></span>
+      </div>
+      <canvas id="minimap" width="180" height="180"></canvas>
+      <div id="chat">
+        <div id="log" aria-live="polite"></div>
+        <form id="chatForm" autocomplete="off">
+          <input id="chatInput" maxlength="240" placeholder="Press Enter to speak… (say “Atrax” to call the knight from afar)" />
+        </form>
+      </div>
+      <button id="obsToggle" title="Mind Observatory (O)">◉ Mind</button>
+      <div id="aiNotice">Atrax is an AI character played by Claude.</div>
+    </div>
+
+    <!-- Mind Observatory: Atrax's study data -->
+    <aside id="observatory" hidden>
+      <header>
+        <h2>Mind Observatory</h2>
+        <button id="obsRefresh" title="Refresh">↻</button>
+        <button id="obsClose" title="Close">✕</button>
+      </header>
+      <p class="caveat">What Atrax perceives, the summarized reasoning the model returns (summaries, not raw thoughts), its private inner voice, its actions, memories and self-model. These are records of behaviour. They are not proof of experience either way.</p>
+      <div id="obsLocked" hidden>The host has veiled Atrax's mind. Enter an observer key when you join to see it.</div>
+      <div id="obsBody">
+        <section><h3>State</h3><div id="obsState"></div></section>
+        <section><h3>Moments</h3><div id="obsMoments"></div></section>
+        <section><h3>Self-model</h3><div id="obsSelf"></div></section>
+        <section><h3>Reflections &amp; journal</h3><div id="obsReflections"></div></section>
+        <section><h3>Memory stream (latest)</h3><div id="obsMemories"></div></section>
+      </div>
+    </aside>
+
+    <script type="module" src="/main.js"></script>
+  </body>
+</html>

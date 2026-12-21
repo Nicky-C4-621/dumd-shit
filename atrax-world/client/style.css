@@ -1,0 +1,93 @@
+:root {
+  --ink: #d9d4c7;
+  --dim: #8a8577;
+  --blood: #ff2a3d;
+  --ghost: #7df9ff;
+  --bile: #9dff4f;
+  --violet: #c06bff;
+  --panel: rgba(8, 8, 12, 0.82);
+  --edge: rgba(125, 249, 255, 0.18);
+  --serif: 'Palatino Linotype', 'Book Antiqua', Palatino, Georgia, serif;
+  --mono: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html, body { margin: 0; height: 100%; background: #030305; color: var(--ink); font-family: var(--serif); overflow: hidden; }
+#scene { position: fixed; inset: 0; }
+#scene canvas { display: block; }
+
+/* ---------- join ---------- */
+.overlay { position: fixed; inset: 0; display: grid; place-items: center; z-index: 20;
+  background: radial-gradient(ellipse at 50% 30%, rgba(40, 0, 8, 0.55), rgba(0, 0, 0, 0.92) 70%); }
+.card { width: min(520px, 92vw); padding: 2rem 2.2rem; background: var(--panel); border: 1px solid rgba(255, 42, 61, 0.35);
+  box-shadow: 0 0 60px rgba(255, 42, 61, 0.15), inset 0 0 40px rgba(0, 0, 0, 0.8); }
+.card h1 { margin: 0; letter-spacing: 0.5em; font-weight: normal; color: var(--blood);
+  text-shadow: 0 0 12px rgba(255, 42, 61, 0.7), 0 0 2px #fff; animation: flicker 6s infinite; }
+.card .tag { margin-top: 0.3rem; color: var(--dim); font-style: italic; }
+.card p { line-height: 1.5; }
+.card strong { color: var(--ghost); font-weight: normal; }
+form label { display: block; margin: 0.9rem 0; color: var(--dim); font-size: 0.95rem; }
+input { width: 100%; margin-top: 0.35rem; padding: 0.6rem 0.7rem; font: inherit; color: var(--ink);
+  background: rgba(0, 0, 0, 0.6); border: 1px solid var(--edge); outline: none; }
+input:focus { border-color: var(--ghost); box-shadow: 0 0 10px rgba(125, 249, 255, 0.25); }
+label.check { display: flex; gap: 0.6rem; align-items: flex-start; }
+label.check input { width: auto; margin-top: 0.25rem; accent-color: var(--blood); }
+details { color: var(--dim); font-size: 0.9rem; margin-bottom: 0.8rem; }
+button { font: inherit; cursor: pointer; color: var(--ink); background: rgba(255, 42, 61, 0.12);
+  border: 1px solid rgba(255, 42, 61, 0.6); padding: 0.65rem 1.1rem; letter-spacing: 0.08em; }
+button:hover { background: rgba(255, 42, 61, 0.25); box-shadow: 0 0 14px rgba(255, 42, 61, 0.35); }
+.error { color: var(--blood); min-height: 1.2em; }
+.hint { color: var(--dim); font-size: 0.8rem; font-family: var(--mono); }
+
+/* ---------- HUD ---------- */
+#topbar { position: fixed; top: 0; left: 0; right: 0; display: flex; gap: 1.4rem; align-items: center; padding: 0.55rem 1rem;
+  font-family: var(--mono); font-size: 0.78rem; color: var(--dim); background: linear-gradient(rgba(0, 0, 0, 0.7), transparent); z-index: 5; pointer-events: none; }
+#worldName { color: var(--blood); letter-spacing: 0.35em; text-shadow: 0 0 8px rgba(255, 42, 61, 0.6); }
+#atraxStatus.thinking { color: var(--ghost); animation: pulse 1.2s infinite; }
+#atraxStatus.dormant { color: var(--violet); }
+#minimap { position: fixed; top: 2.4rem; right: 0.8rem; width: 180px; height: 180px; z-index: 5;
+  border: 1px solid var(--edge); background: rgba(0, 0, 0, 0.55); border-radius: 50%; }
+#chat { position: fixed; left: 0.8rem; bottom: 0.8rem; width: min(520px, 94vw); z-index: 5; }
+#log { max-height: 34vh; overflow-y: auto; padding: 0.5rem 0.7rem; font-size: 0.92rem; line-height: 1.4;
+  background: linear-gradient(transparent, rgba(0, 0, 0, 0.65) 18%); mask-image: linear-gradient(transparent, #000 15%); }
+#log .line { margin: 0.18rem 0; text-shadow: 0 1px 2px #000; }
+#log .name { font-weight: bold; }
+#log .atrax .name { color: var(--blood); text-shadow: 0 0 8px rgba(255, 42, 61, 0.7); }
+#log .atrax .text { color: #f1e6e0; }
+#log .event { color: var(--ghost); font-style: italic; opacity: 0.85; }
+#log .system { color: var(--dim); font-family: var(--mono); font-size: 0.78rem; }
+#log .far { opacity: 0.6; }
+#chatInput { margin: 0; background: rgba(0, 0, 0, 0.75); }
+#obsToggle { position: fixed; right: 0.8rem; bottom: 0.8rem; z-index: 6; font-family: var(--mono); font-size: 0.8rem; }
+#aiNotice { position: fixed; right: 0.8rem; bottom: 3.6rem; z-index: 5; font-family: var(--mono); font-size: 0.7rem; color: var(--dim); }
+
+/* ---------- labels in the 3D scene ---------- */
+.nameplate { font-family: var(--mono); font-size: 11px; color: var(--ink); text-shadow: 0 0 4px #000, 0 0 2px #000; white-space: nowrap; pointer-events: none; }
+.nameplate.atrax { color: var(--blood); letter-spacing: 0.25em; text-shadow: 0 0 8px rgba(255, 42, 61, 0.9), 0 0 2px #000; }
+.bubble { max-width: 260px; padding: 0.45rem 0.65rem; font-size: 13px; line-height: 1.35; color: var(--ink);
+  background: rgba(5, 5, 9, 0.85); border: 1px solid var(--edge); pointer-events: none; transition: opacity 0.8s; }
+.bubble.atrax { border-color: rgba(255, 42, 61, 0.6); color: #f6ebe6; box-shadow: 0 0 16px rgba(255, 42, 61, 0.25); font-style: italic; }
+.thinking-dots { font-family: var(--mono); color: var(--ghost); font-size: 18px; letter-spacing: 3px; animation: pulse 1s infinite; pointer-events: none; }
+
+/* ---------- observatory ---------- */
+#observatory { position: fixed; top: 0; right: 0; bottom: 0; width: min(440px, 100vw); z-index: 10; overflow-y: auto;
+  background: rgba(4, 6, 10, 0.94); border-left: 1px solid var(--edge); padding: 0.8rem 1rem 3rem; font-size: 0.86rem; }
+#observatory header { display: flex; align-items: center; gap: 0.5rem; position: sticky; top: -0.8rem; background: rgba(4, 6, 10, 0.98); padding: 0.4rem 0; }
+#observatory h2 { margin: 0; flex: 1; color: var(--ghost); font-weight: normal; letter-spacing: 0.15em; }
+#observatory header button { padding: 0.2rem 0.55rem; border-color: var(--edge); background: transparent; }
+#observatory h3 { margin: 1.1rem 0 0.4rem; color: var(--blood); font-weight: normal; letter-spacing: 0.1em; font-size: 0.95rem; }
+.caveat { color: var(--dim); font-style: italic; font-size: 0.8rem; }
+.moment { border-left: 2px solid var(--edge); padding: 0.3rem 0 0.3rem 0.6rem; margin: 0.6rem 0; }
+.moment .head { font-family: var(--mono); font-size: 0.75rem; color: var(--dim); }
+.moment .thought { color: #b8e9ef; white-space: pre-wrap; }
+.moment .inner { color: var(--violet); font-style: italic; }
+.moment .act { font-family: var(--mono); font-size: 0.78rem; color: var(--bile); }
+.moment .act.err { color: var(--blood); }
+.mem { font-family: var(--mono); font-size: 0.75rem; color: var(--dim); margin: 0.2rem 0; }
+.mem b { color: var(--ink); font-weight: normal; }
+.selfsec { margin: 0.4rem 0; }
+.selfsec .k { font-family: var(--mono); font-size: 0.72rem; color: var(--ghost); text-transform: uppercase; }
+.kv { font-family: var(--mono); font-size: 0.78rem; }
+
+@keyframes flicker { 0%, 19%, 21%, 23%, 54%, 56%, 100% { opacity: 1; } 20%, 22%, 55% { opacity: 0.35; } }
+@keyframes pulse { 50% { opacity: 0.35; } }

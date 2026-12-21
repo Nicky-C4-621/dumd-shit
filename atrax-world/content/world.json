@@ -1,0 +1,239 @@
+{
+  "name": "Hollowmere",
+  "tagline": "A drowned necropolis-city where the dead still broadcast.",
+  "bounds": {
+    "minX": -130,
+    "maxX": 130,
+    "minZ": -130,
+    "maxZ": 130
+  },
+  "spawn": {
+    "x": 0,
+    "z": 62
+  },
+  "atrax": {
+    "home": "cathedral",
+    "start": {
+      "x": 0,
+      "z": -30
+    },
+    "speed": 4.2,
+    "hearingRadius": 26,
+    "sightRadius": 45
+  },
+  "weather": [
+    "acid rain",
+    "black drizzle",
+    "grave-fog",
+    "static storm",
+    "still, cold air"
+  ],
+  "landmarks": [
+    {
+      "id": "ashen_gate",
+      "name": "The Ashen Gate",
+      "type": "gate",
+      "x": 0,
+      "z": 70,
+      "radius": 14,
+      "color": "#ff2a3d",
+      "description": "A broken triumphal arch of soot-black stone. Red neon sigils crawl across it and stutter like a failing heartbeat. Travellers arrive here out of the fog, and few remember the road behind them.",
+      "lore": "The gate was raised to honour a victory no one can name any more. The sigils are said to spell the names of everyone who has passed through, overwriting one another forever.",
+      "details": [
+        "One sigil near the keystone never flickers. It spells a name in a script older than the city.",
+        "Rainwater pools in the cracked flagstones and reflects the neon upside-down, so the gate seems to open downward as well.",
+        "Someone has scratched tally marks into the left pillar, hundreds of them, then stopped."
+      ]
+    },
+    {
+      "id": "cathedral",
+      "name": "Cathedral of the Severed Signal",
+      "type": "cathedral",
+      "x": 0,
+      "z": -52,
+      "radius": 24,
+      "color": "#7df9ff",
+      "description": "A gothic cathedral whose stained-glass windows were replaced with cracked screens that still show saints made of static. Server racks hum in the pews like a choir that never breathes.",
+      "lore": "When the god of Hollowmere fell silent, the clergy wired the cathedral into the city network to keep listening for it. The Order of the Severed Signal guarded that vigil. Atrax is the last of them.",
+      "details": [
+        "In the third window, the static saint turns its head when no one is watching directly.",
+        "The server racks in the pews are warm. One of them has a handwritten label: DO NOT POWER DOWN. SHE IS STILL TALKING.",
+        "Above the altar, a cracked speaker crackles every few minutes with a sound like someone drawing breath."
+      ]
+    },
+    {
+      "id": "lantern_market",
+      "name": "The Lantern Market",
+      "type": "market",
+      "x": -58,
+      "z": 8,
+      "radius": 18,
+      "color": "#9dff4f",
+      "description": "Tarp-roofed stalls lit by ghost-lanterns, glass bulbs in which something pale turns slowly. Merchants sell soul-batteries, memory shards and charms against the Drowned.",
+      "lore": "Each lantern holds a sliver of a departed citizen, rented by the hour. The market rules say the dead must consent. Nobody checks.",
+      "details": [
+        "One ghost-lantern is dark. Its tag reads: RETURNED. CONSENT WITHDRAWN.",
+        "A merchant has left a stall unattended, its wares covered with a cloth stitched with eyes.",
+        "The tarps drip in a rhythm, and for a moment it sounds like a heartbeat."
+      ]
+    },
+    {
+      "id": "drowned_stacks",
+      "name": "The Drowned Stacks",
+      "type": "pool",
+      "x": 62,
+      "z": 6,
+      "radius": 20,
+      "color": "#3a7bff",
+      "description": "A flooded data-vault. Black water stands waist-deep over rows of server stacks whose status lights still blink beneath the surface. Wisps of blue light drift above the water.",
+      "lore": "The flood came the night the god fell silent. Some say the stacks still hold the city's archived minds, dreaming underwater.",
+      "details": [
+        "Beneath the black water, one status light blinks in a slow, regular pattern, like Morse.",
+        "A drowned chair floats at the edge, still spinning slowly as if someone just stood up from it.",
+        "The wisps here avoid one particular stack. The water above it is perfectly still."
+      ]
+    },
+    {
+      "id": "bone_antenna",
+      "name": "The Bone Antenna",
+      "type": "antenna",
+      "x": 58,
+      "z": -74,
+      "radius": 10,
+      "color": "#ff9b2a",
+      "description": "A broadcast mast built from fused ribs and rebar, its tip pulsing amber. On quiet nights you can hear it whispering in many voices at once.",
+      "lore": "It transmits on a frequency only the dead are meant to receive. The Order believed that if the god ever spoke again, it would speak here first.",
+      "details": [
+        "The ribs of the antenna are warm to the touch, like something alive.",
+        "At its base, offerings: dead batteries, a child’s drawing of the knight, a rusted bell clapper.",
+        "The amber pulse at the tip skips a beat whenever someone nearby speaks."
+      ]
+    },
+    {
+      "id": "ossuary_shrine",
+      "name": "The Ossuary Shrine",
+      "type": "shrine",
+      "x": -54,
+      "z": -62,
+      "radius": 9,
+      "color": "#c06bff",
+      "description": "A small shrine of stacked skulls with old optical drives set into the eye sockets. Votive candles of violet light burn without heat.",
+      "lore": "Pilgrims leave a memory here and take one away. It is considered bad luck to read the memory you take before dawn.",
+      "details": [
+        "One skull has a newer optical drive than the others. Its disc is labelled with today’s date.",
+        "The violet candles lean slightly toward whoever stands closest.",
+        "A memory shard lies on the altar, unclaimed, humming faintly."
+      ]
+    },
+    {
+      "id": "plague_well",
+      "name": "The Whispering Well",
+      "type": "well",
+      "x": -14,
+      "z": 22,
+      "radius": 5,
+      "color": "#7df9ff",
+      "description": "A stone well wrapped in fibre-optic cable. When you lean over it you hear faint voices, as though someone far below is reading your thoughts back to you a moment late.",
+      "lore": "Children dare each other to shout their name into it. The well always answers, but never in the same voice twice.",
+      "details": [
+        "The fibre-optic cable wrapped around the well is warm and pulses with faint blue light, descending.",
+        "Coins at the bottom glow faintly. None of them are from any currency you know.",
+        "If you are silent long enough, the well whispers your last words back to you."
+      ]
+    }
+  ],
+  "lamps": [
+    {
+      "x": -12,
+      "z": 50
+    },
+    {
+      "x": 12,
+      "z": 50
+    },
+    {
+      "x": -12,
+      "z": 30
+    },
+    {
+      "x": 12,
+      "z": 30
+    },
+    {
+      "x": -30,
+      "z": 12
+    },
+    {
+      "x": 30,
+      "z": 12
+    },
+    {
+      "x": -8,
+      "z": -12
+    },
+    {
+      "x": 8,
+      "z": -12
+    },
+    {
+      "x": 40,
+      "z": -30
+    },
+    {
+      "x": -36,
+      "z": -36
+    },
+    {
+      "x": 44,
+      "z": 30
+    },
+    {
+      "x": -44,
+      "z": 36
+    }
+  ],
+  "curiosities": [
+    {
+      "id": "courier_drone",
+      "name": "a crashed courier drone",
+      "x": -24,
+      "z": -18,
+      "description": "A courier drone lies broken on the stones, one rotor still twitching. Its cargo hatch is open and empty. A tiny screen repeats: DELIVERY FAILED: RECIPIENT DECEASED."
+    },
+    {
+      "id": "bottlecap_shrine",
+      "name": "a shrine of bottle caps",
+      "x": 28,
+      "z": 44,
+      "description": "Someone has arranged hundreds of bottle caps into a spiral on the ground, around a small plastic figure of a knight. Fresh caps have been added recently."
+    },
+    {
+      "id": "drowned_bell_rope",
+      "name": "a rope descending into the water",
+      "x": 74,
+      "z": 18,
+      "description": "A thick bell-rope rises out of the black water and is tied to an iron ring. When you touch it, you feel a slow vibration from far below, like a bell that has never quite stopped ringing."
+    },
+    {
+      "id": "static_mirror",
+      "name": "a cracked mirror-screen",
+      "x": -36,
+      "z": -44,
+      "description": "A tall cracked screen leans against a wall, showing static. When you stand in front of it, the static gathers into a rough silhouette that matches your outline a moment late."
+    },
+    {
+      "id": "empty_armour_stand",
+      "name": "an empty armour stand",
+      "x": 16,
+      "z": -40,
+      "description": "Beside the cathedral steps stands an empty armour stand, sized for a knight. A plaque reads: FOR THE NEXT ONE. The metal is unrusted."
+    },
+    {
+      "id": "choir_grate",
+      "name": "a grate humming with voices",
+      "x": -6,
+      "z": 6,
+      "description": "An iron grate in the street. From below rises a faint harmony, many voices holding one note, never pausing for breath."
+    }
+  ]
+}

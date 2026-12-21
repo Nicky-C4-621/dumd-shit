@@ -1,0 +1,24 @@
+{
+  "name": "atrax-world",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Hollowmere: a persistent multiplayer cyberpunk dark-fantasy world, home of Atrax, a Claude-powered knight.",
+  "type": "module",
+  "main": "server/index.js",
+  "scripts": {
+    "start": "node server/index.js",
+    "dev": "node --watch server/index.js",
+    "test": "node --test test/",
+    "assets": "python3 blender/build.py",
+    "assets:preview": "python3 blender/build.py --preview blender/previews"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "license": "MIT",
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.23.0",
+    "three": "^0.187.0",
+    "ws": "^8.23.4"
+  }
+}

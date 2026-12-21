@@ -1,0 +1,139 @@
+{
+  "generator": "blender/build.py",
+  "blender": "5.3.1",
+  "files": {
+    "characters": "assets/characters.glb?v=26641f8852",
+    "city": "assets/city.glb?v=67f9af8892"
+  },
+  "bytes": {
+    "characters": 336900,
+    "city": 2221924
+  },
+  "assets": {
+    "knight": {
+      "file": "characters",
+      "triangles": 6910
+    },
+    "traveller": {
+      "file": "characters",
+      "triangles": 1322
+    },
+    "gate": {
+      "file": "city",
+      "triangles": 2006
+    },
+    "cathedral": {
+      "file": "city",
+      "triangles": 12664
+    },
+    "market_stall": {
+      "file": "city",
+      "triangles": 576
+    },
+    "pool_rim": {
+      "file": "city",
+      "triangles": 2668
+    },
+    "server_rack": {
+      "file": "city",
+      "triangles": 148
+    },
+    "antenna": {
+      "file": "city",
+      "triangles": 4652
+    },
+    "shrine": {
+      "file": "city",
+      "triangles": 8184
+    },
+    "well": {
+      "file": "city",
+      "triangles": 596
+    },
+    "shop": {
+      "file": "city",
+      "triangles": 1176
+    },
+    "home": {
+      "file": "city",
+      "triangles": 1664
+    },
+    "lamp": {
+      "file": "city",
+      "triangles": 404
+    },
+    "tower_crown": {
+      "file": "city",
+      "triangles": 336
+    },
+    "inscription_stone": {
+      "file": "city",
+      "triangles": 92
+    },
+    "curio_courier_drone": {
+      "file": "city",
+      "triangles": 572
+    },
+    "curio_bottlecap_shrine": {
+      "file": "city",
+      "triangles": 1692
+    },
+    "curio_drowned_bell_rope": {
+      "file": "city",
+      "triangles": 646
+    },
+    "curio_static_mirror": {
+      "file": "city",
+      "triangles": 354
+    },
+    "curio_empty_armour_stand": {
+      "file": "city",
+      "triangles": 256
+    },
+    "curio_choir_grate": {
+      "file": "city",
+      "triangles": 496
+    },
+    "item_clock": {
+      "file": "city",
+      "triangles": 236
+    },
+    "item_book": {
+      "file": "city",
+      "triangles": 168
+    },
+    "item_vial": {
+      "file": "city",
+      "triangles": 188
+    },
+    "item_plant": {
+      "file": "city",
+      "triangles": 316
+    },
+    "item_lamp": {
+      "file": "city",
+      "triangles": 224
+    },
+    "item_banner": {
+      "file": "city",
+      "triangles": 200
+    },
+    "item_bell": {
+      "file": "city",
+      "triangles": 220
+    },
+    "item_furniture": {
+      "file": "city",
+      "triangles": 212
+    },
+    "item_art": {
+      "file": "city",
+      "triangles": 120
+    },
+    "item_relic": {
+      "file": "city",
+      "triangles": 168
+    }
+  },
+  "totalTriangles": 49466
+}

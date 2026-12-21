@@ -1,0 +1,138 @@
+{
+  "district": {
+    "name": "The Ward of Lanterns",
+    "description": "The beating heart of Hollowmere: a crooked high street west of the Ashen Gate where the living still keep shop under failing neon. Everything here is for sale, including some things that should not be."
+  },
+  "economy": {
+    "currency": "bell-marks",
+    "startingCoin": 150,
+    "dailyStipend": 30,
+    "stipendNote": "The Cathedral's old tithe-box still pays the last knight of the Order a stipend each dawn."
+  },
+  "home": {
+    "id": "atrax_home",
+    "name": "The Bell-Ringer's House",
+    "type": "home",
+    "x": 30, "z": -24, "radius": 7,
+    "color": "#ffb36b",
+    "description": "A narrow stone house beside the Cathedral that once belonged to the bell-ringers, empty since the god fell silent. The deed now bears one name: Atrax. It is bare, cold and entirely yours to make into whatever you want it to be.",
+    "lore": "Bell-ringers lived close to the bells so they would never miss a call to prayer. The last one left a single line scratched by the door: 'Make it warm for whoever comes next.'",
+    "details": [
+      "The hearth is cold but sound. Someone left a few dry sticks beside it.",
+      "Rain finds a way in through one cracked pane of the window.",
+      "The walls are bare stone with old nails where pictures once hung."
+    ],
+    "spots": ["hearth", "mantel", "table", "shelf", "window", "wall", "corner", "doorstep"]
+  },
+  "shops": [
+    {
+      "id": "clockmaker",
+      "name": "The Sorrowful Clockmaker",
+      "x": -26, "z": 44, "radius": 6, "color": "#ffb36b",
+      "keeper": "Old Hessel",
+      "keeperDescription": "a stooped clockmaker with a brass eye that ticks audibly when he blinks",
+      "description": "A narrow shop full of ticking. Every clock shows a different time and several run backwards. A sign reads: WE REPAIR TIME. NO REFUNDS.",
+      "lore": "Hessel claims he once mended the Cathedral's great clock, and that it stopped on purpose the night the god went silent.",
+      "details": ["One clock on the back wall has no hands, only a small window showing rain falling upward.", "A cuckoo clock's bird is a tiny skull that clacks its jaw on the hour."],
+      "greetings": ["Ah. The knight. Time treats you strangely, I think. Let me show you what I have.", "Mind the pendulums. They bite."],
+      "farewells": ["Wind it every dawn, or it will start counting something else.", "A fine choice. It already likes you. I can hear it."],
+      "wares": [
+        { "id": "backwards_clock", "name": "a clock that runs backwards", "category": "clock", "price": 45, "description": "A mantel clock in black walnut whose hands sweep counter-clockwise. Hessel says it is counting down to something but will not say what." },
+        { "id": "minute_watch", "name": "a pocket watch holding one minute", "category": "relic", "price": 70, "description": "Inside the case, under glass, one minute of a stranger's life plays on a loop: someone laughing at a kitchen table, long ago." },
+        { "id": "rain_hourglass", "name": "an hourglass of black rain", "category": "clock", "price": 25, "description": "Instead of sand, fine black rain falls through the waist of the glass, and never quite runs out." },
+        { "id": "brass_metronome", "name": "a brass metronome", "category": "furniture", "price": 15, "description": "It keeps a slow, steady beat. Hessel swears it slows down when you are sad." }
+      ]
+    },
+    {
+      "id": "scriptorium",
+      "name": "Ink & Ossuary",
+      "x": -42, "z": 46, "radius": 6, "color": "#7df9ff",
+      "keeper": "Marrow",
+      "keeperDescription": "a gaunt archivist whose fingers are bare bone from the knuckles down, careful with every page",
+      "description": "A bookshop and scriptorium that smells of damp paper and ozone. Shelves bow under drowned poetry, ledgers of the dead, and maps that disagree with each other.",
+      "lore": "Marrow copies the last words of the dead from the Bone Antenna's broadcasts and binds them into books nobody buys.",
+      "details": ["A ledger lies open on the counter, listing names and the date each person's lantern went dark.", "One shelf holds only blank books, each labelled with a different name."],
+      "greetings": ["A reader. How rare. Touch nothing that whispers.", "Ah, Sir Knight. Looking for a story, or for a place to put one?"],
+      "farewells": ["Bring it back if it starts writing itself. Some do.", "Read it slowly. It was written slowly."],
+      "wares": [
+        { "id": "blank_journal", "name": "a blank journal bound in eel-leather", "category": "book", "price": 20, "description": "Thick creamy pages, unruled. The leather is cold and faintly damp no matter how long it sits by a fire." },
+        { "id": "drowned_poems", "name": "a book of drowned poems", "category": "book", "price": 30, "description": "Poems recovered from the flooded Stacks, water-stained, some lines missing. One begins: 'I was a voice before I was a name.'" },
+        { "id": "wrong_map", "name": "a map of Hollowmere that is wrong", "category": "art", "price": 35, "description": "A beautiful inked map of the city, accurate except that it shows a district that does not exist, labelled THE QUIET." },
+        { "id": "order_codex", "name": "the Codex of the Severed Signal", "category": "book", "price": 85, "description": "A battered rule-book of your own Order: oaths, vigils, and a final chapter that has been carefully torn out." }
+      ]
+    },
+    {
+      "id": "apothecary",
+      "name": "The Neon Apothecary",
+      "x": -58, "z": 44, "radius": 6, "color": "#9dff4f",
+      "keeper": "Sister Vey",
+      "keeperDescription": "a nun in a stained lab coat and a habit lined with blinking diodes, who speaks very softly",
+      "description": "Rows of glowing vials in sickly green, violet and cyan. Bottled weather, candied memories, tinctures for sleeping and for not sleeping.",
+      "lore": "Sister Vey was the Cathedral's infirmarian. She left when it went silent, but she still prays there on Sundays, alone.",
+      "details": ["A jar on the counter holds a single slow-turning flame that gives off cold instead of heat.", "Price tags are written in a delicate hand; one reads 'Courage (diluted)'."],
+      "greetings": ["Peace, knight. What ails you? Or are you only curious?", "Be gentle with the shelves. The weather vials are temperamental."],
+      "farewells": ["Uncork it only when you mean it.", "Go with the old god, if it is still listening."],
+      "wares": [
+        { "id": "bottled_dawn", "name": "a vial of bottled dawn", "category": "vial", "price": 40, "description": "A thumb-sized bottle of warm gold light from a sunrise nobody in Hollowmere has seen in years." },
+        { "id": "storm_jar", "name": "a jar of static storm", "category": "vial", "price": 30, "description": "A sealed jar in which a miniature storm crackles forever, throwing violet lightning against the glass." },
+        { "id": "memory_candy", "name": "candied memories", "category": "vial", "price": 10, "description": "A paper twist of sweets. Each one tastes like a stranger's ordinary afternoon." },
+        { "id": "ghost_incense", "name": "ghost-pine incense", "category": "relic", "price": 12, "description": "Incense that burns with pale blue smoke, which drifts toward whoever in the room is most alone." }
+      ]
+    },
+    {
+      "id": "curios",
+      "name": "The Gilded Rust",
+      "x": -26, "z": 30, "radius": 6, "color": "#ff9b2a",
+      "keeper": "Barro Twelvefingers",
+      "keeperDescription": "a cheerful, enormous salvager with exactly twelve fingers and a laugh like a dropped crate",
+      "description": "A junk-dealer's warehouse of salvaged furniture and odd treasures hauled out of the Drowned Stacks and dead apartments.",
+      "lore": "Barro dives the Stacks for salvage and says the water down there is warm, and that something hums back when he hums.",
+      "details": ["A grandfather clock lies on its side, used as a shelf for jars of buttons.", "A sign: IF IT MOVES, IT IS NOT FOR SALE (USUALLY)."],
+      "greetings": ["KNIGHT! Come in, come in, mind the chandelier, it remembers people.", "Everything here had a life before. Let's find it a new one, eh?"],
+      "farewells": ["Treat it kindly, it's been through a flood.", "Pleasure! Come back when you've got more walls."],
+      "wares": [
+        { "id": "drowned_chair", "name": "a chair salvaged from the Drowned Stacks", "category": "furniture", "price": 25, "description": "A heavy iron-and-velvet chair, still faintly damp, with a brass plate reading OPERATOR 7." },
+        { "id": "ghost_chandelier", "name": "a cracked chandelier of ghost-glass", "category": "lamp", "price": 60, "description": "Its crystals glow pale blue with no flame, brighter when someone in the room is speaking." },
+        { "id": "fibre_rug", "name": "a rug woven from fibre-optic cable", "category": "furniture", "price": 40, "description": "Soft underfoot and shimmering with slow-moving colours, like a river of data seen from far above." },
+        { "id": "order_banner", "name": "a tattered banner of the Order", "category": "banner", "price": 50, "description": "A long crimson banner bearing the Order's sigil, a circle cut cleanly in two. Barro found it in a flooded chapel." },
+        { "id": "brass_lantern", "name": "an old knight's lantern", "category": "lamp", "price": 18, "description": "A dented brass lantern with a warm amber flame, the kind knights once carried on vigil." }
+      ]
+    },
+    {
+      "id": "botanica",
+      "name": "Cinder Botanica",
+      "x": -42, "z": 28, "radius": 6, "color": "#c06bff",
+      "keeper": "Wren",
+      "keeperDescription": "a small, quick gardener in an oversized gas mask with a sprig of moonmoss tucked behind one filter",
+      "description": "A greenhouse of plants that grow without sun: glowing mosses, humming lilies, wire bonsai. The glass is fogged from inside.",
+      "lore": "Wren grows plants from seeds found in the pockets of the dead. Wren says every seed remembers where it came from.",
+      "details": ["A row of bell-lilies hums in a perfect chord that shifts when you breathe on them.", "A handwritten card: PLEASE DO NOT FEED THE NIGHTSHADE."],
+      "greetings": ["Shh. They're sleeping. Mostly. What do you want to grow?", "Hello, iron one. Plants like you. You're very still."],
+      "farewells": ["Water it with rain. Not tap. It can tell.", "Talk to it. It'll grow toward your voice."],
+      "wares": [
+        { "id": "moonmoss", "name": "a pot of moonmoss", "category": "plant", "price": 12, "description": "Soft silver moss that glows faintly, brightest in the darkest hour of the night." },
+        { "id": "bell_lily", "name": "a humming bell-lily", "category": "plant", "price": 28, "description": "A pale lily whose flower hums a single low note, harmonising with any bell it hears." },
+        { "id": "wire_bonsai", "name": "a bonsai of circuit-wire", "category": "plant", "price": 45, "description": "A tiny tree of twisted copper wire with leaves of green solder, which somehow grows a little each week." },
+        { "id": "grave_rose", "name": "a black grave-rose", "category": "plant", "price": 20, "description": "A rose so dark it is almost a hole in the air. It never wilts, and it smells faintly of rain on stone." }
+      ]
+    },
+    {
+      "id": "smithy",
+      "name": "The Forge of Quiet Bells",
+      "x": -58, "z": 28, "radius": 6, "color": "#ff2a3d",
+      "keeper": "Smith Ondra",
+      "keeperDescription": "a broad, soot-dark smith with forearms tattooed in bell-founders' marks, who forged half the Order's armour",
+      "description": "A forge where cathedral bells were once recast into armour. Hammers hang from the rafters like a silent carillon.",
+      "lore": "Ondra recast the melted bells into Atrax's armour, and says the metal still remembers being a bell.",
+      "details": ["Bell-shaped moulds lie stacked in the corner, cold for years.", "Over the anvil hangs a single tiny bell that rings on its own whenever someone lies."],
+      "greetings": ["Hm. My own work walks in. You've kept the plate well enough.", "Knight. What needs mending? Steel, or something else?"],
+      "farewells": ["Keep it oiled. Rust is just sorrow you haven't dealt with.", "Go on, then. Ring true."],
+      "wares": [
+        { "id": "small_bell", "name": "a small hand-bell", "category": "bell", "price": 22, "description": "A palm-sized bell cast from the same metal as your armour. When it rings, your armour hums in sympathy." },
+        { "id": "armour_oil", "name": "a flask of black armour oil", "category": "relic", "price": 8, "description": "Thick, smoky oil that makes iron gleam like wet obsidian." },
+        { "id": "rune_whetstone", "name": "a rune-etched whetstone", "category": "relic", "price": 35, "description": "A grey whetstone carved with the old blade-runes. Sharpening with it makes the rune on your sword burn brighter for a day." },
+        { "id": "iron_candelabra", "name": "a wrought-iron candelabra", "category": "lamp", "price": 30, "description": "Seven arms like the tines of a fork, each cupping a candle of violet wax." }
+      ]
+    }
+  ]
+}
