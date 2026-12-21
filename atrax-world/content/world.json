@@ -7,6 +7,28 @@
     "minZ": -130,
     "maxZ": 130
   },
+  "ground": {
+    "roads": [
+      { "name": "Processional Way", "width": 9, "points": [[0, 96], [0, -26]] },
+      { "name": "Lantern Street", "width": 6, "points": [[-4.5, 36], [-74, 36]] },
+      { "name": "Drowned Lane", "width": 4, "points": [[4.5, 6], [41, 6]] },
+      { "name": "Antenna Walk", "width": 4, "points": [[22, -34], [36, -50], [50, -67]] },
+      { "name": "Ossuary Walk", "width": 4, "points": [[-22, -34], [-36, -48], [-47, -56]] },
+      { "name": "Bell-Ringer's Lane", "width": 3.5, "points": [[4.5, -24], [26, -24]] }
+    ],
+    "paved": [
+      { "name": "Processional pavements", "shape": "rect", "x": 0, "z": 33, "w": 18, "d": 126 },
+      { "name": "Cathedral square", "shape": "rect", "x": 0, "z": -33, "w": 50, "d": 20 },
+      { "name": "Gate plaza", "shape": "rect", "x": 0, "z": 66, "w": 30, "d": 20 },
+      { "name": "Lantern Street pavements", "shape": "rect", "x": -40, "z": 37, "w": 72, "d": 15 },
+      { "name": "Market square", "shape": "rect", "x": -58, "z": 9, "w": 38, "d": 41 },
+      { "name": "Well plaza", "shape": "circle", "x": -14, "z": 22, "r": 7 },
+      { "name": "Pool walk", "shape": "ring", "x": 62, "z": 6, "r0": 19.5, "r1": 25 },
+      { "name": "Antenna yard", "shape": "circle", "x": 58, "z": -74, "r": 12 },
+      { "name": "Ossuary yard", "shape": "circle", "x": -54, "z": -62, "r": 11 },
+      { "name": "Bell-Ringer's doorstep", "shape": "rect", "x": 24.5, "z": -24, "w": 5, "d": 10 }
+    ]
+  },
   "spawn": {
     "x": 0,
     "z": 62
@@ -143,54 +165,20 @@
     }
   ],
   "lamps": [
-    {
-      "x": -12,
-      "z": 50
-    },
-    {
-      "x": 12,
-      "z": 50
-    },
-    {
-      "x": -12,
-      "z": 30
-    },
-    {
-      "x": 12,
-      "z": 30
-    },
-    {
-      "x": -30,
-      "z": 12
-    },
-    {
-      "x": 30,
-      "z": 12
-    },
-    {
-      "x": -8,
-      "z": -12
-    },
-    {
-      "x": 8,
-      "z": -12
-    },
-    {
-      "x": 40,
-      "z": -30
-    },
-    {
-      "x": -36,
-      "z": -36
-    },
-    {
-      "x": 44,
-      "z": 30
-    },
-    {
-      "x": -44,
-      "z": 36
-    }
+    { "x": -7.5, "z": 50 },
+    { "x": 7.5, "z": 50 },
+    { "x": -7.5, "z": 30 },
+    { "x": 7.5, "z": 30 },
+    { "x": -7.5, "z": 10 },
+    { "x": 7.5, "z": 10 },
+    { "x": -7.5, "z": -12 },
+    { "x": 7.5, "z": -12 },
+    { "x": -34, "z": 40.5 },
+    { "x": -50, "z": 31.5 },
+    { "x": -66, "z": 40.5 },
+    { "x": 24, "z": 8.5 },
+    { "x": 30, "z": -46 },
+    { "x": -30, "z": -46 }
   ],
   "curiosities": [
     {

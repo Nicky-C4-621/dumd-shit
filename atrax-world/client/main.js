@@ -516,6 +516,7 @@ function clearBehind(dx, dz) {
   return Math.max(1.5, best - 0.5);
 }
 
+let debugView = null;
 function frame() {
   requestAnimationFrame(frame);
   clock.update();
@@ -575,6 +576,11 @@ function frame() {
     const desired = new THREE.Vector3(me.x + Math.sin(yaw) * Math.cos(pitch) * d, 1.6 + Math.sin(pitch) * d, me.z + Math.cos(yaw) * Math.cos(pitch) * d);
     camera.position.lerp(desired, Math.min(1, dt * 8));
     camera.lookAt(target);
+    if (debugView) {
+      // ?debug only: a free camera for screenshots (hollowmere.look)
+      camera.position.set(debugView.x, debugView.y, debugView.z);
+      camera.rotation.set(debugView.pitch, debugView.yaw, 0, 'YXZ');
+    }
 
     // inscriptions reveal their words when you are close
     for (const ins of inscriptionStones.values()) ins.text.visible = Math.hypot(ins.x - me.x, ins.z - me.z) < 6;
@@ -601,6 +607,11 @@ if (new URLSearchParams(location.search).has('debug')) {
     get me() { return me && { x: me.x, z: me.z }; },
     get atrax() { return atrax && { x: atrax.target.x, z: atrax.target.z }; },
     aim(y, p = pitch) { yaw = y; pitch = p; },
+    // A free camera at (x, y, z), turned by yaw and pitch (radians; yaw 0
+    // looks toward -z, the Cathedral). look(null) gives the camera back.
+    look(x, y, z, yaw = 0, pitch = 0) { debugView = x === null ? null : { x, y, z, yaw, pitch }; },
+    // Local weather for inspection: 'still, cold air' is the clearest.
+    weather(name) { fx?.setWeather(name); },
     get assets() { return !!assets; },
     // last frame's cost; the composer renders several passes, so calls include post-processing
     get stats() {
