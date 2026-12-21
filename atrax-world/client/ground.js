@@ -33,6 +33,31 @@ const KERB_W = 0.3; // the kerb model is 0.3 m deep, centred on its origin
 const FLAT = 138; // the ground is flat out to here (the world's bounds are +-130)
 const SIZE = 230; // and ends here, in fog, behind the embankment
 
+// The moonlight is brighter than the moon in the sky (so the city can be seen
+// at all), and its glint in wet stone washed the streets white wherever you
+// faced the moon. Keep its diffuse light but only a quarter of its glint; the
+// lamps and the neon keep theirs, rolled off softly so they smear, not blind.
+const MOON_GLINT = 0.25;
+function softenGlints(fragmentShader, indirectBoost) {
+  const begin = THREE.ShaderChunk.lights_fragment_begin.replace(
+    '#if ( NUM_DIR_LIGHTS > 0 ) && defined( RE_Direct )',
+    'vec3 hmSpec0 = reflectedLight.directSpecular;\n#if ( NUM_DIR_LIGHTS > 0 ) && defined( RE_Direct )',
+  );
+  const moon = begin === THREE.ShaderChunk.lights_fragment_begin
+    ? '#include <lights_fragment_begin>' // a three.js that changed the chunk: leave the moon be
+    : `${begin}
+	reflectedLight.directSpecular = hmSpec0 + ( reflectedLight.directSpecular - hmSpec0 ) * ${MOON_GLINT.toFixed(2)};`;
+  return fragmentShader
+    .replace('#include <lights_fragment_begin>', moon)
+    .replace(
+      '#include <lights_fragment_end>',
+      `#include <lights_fragment_end>
+	reflectedLight.indirectSpecular *= ${indirectBoost};
+	reflectedLight.indirectSpecular /= 1.0 + reflectedLight.indirectSpecular;
+	reflectedLight.directSpecular /= 1.0 + reflectedLight.directSpecular * 0.5;`,
+    );
+}
+
 // Height of the ground. 0 everywhere anyone can walk; outside the bounds it
 // rises into banks of mud and rubble that hide the world's edge.
 export function groundHeight(x, z) {
@@ -167,19 +192,16 @@ varying vec2 vHmXZ;`,
 	// water gathers in the low places first: the joints and hollows, where the occlusion is
 	float hmLow = 1.0 - texture2D( aoMap, vAoMapUv ).r;
 	float hmPool = smoothstep( 0.75, 1.0, hmWet + hmLow * 1.5 ) * step( 0.35, hmWet );
-	roughnessFactor = mix( roughnessFactor, roughnessFactor * 0.35 + 0.02, hmWet );
-	roughnessFactor = mix( roughnessFactor, 0.03, hmPool );`,
+	roughnessFactor = mix( roughnessFactor, roughnessFactor * 0.35 + 0.05, hmWet );
+	roughnessFactor = mix( roughnessFactor, 0.06, hmPool );`,
       )
       .replace(
         '#include <normal_fragment_maps>',
         `#include <normal_fragment_maps>
 	normal = normalize( mix( normal, nonPerturbedNormal, hmPool * 0.85 ) );`,
       )
-      .replace(
-        '#include <lights_fragment_end>',
-        `#include <lights_fragment_end>
-	reflectedLight.indirectSpecular *= 1.0 + hmWetSpec * max( hmWet, hmPool );`,
-      );
+      ;
+    shader.fragmentShader = softenGlints(shader.fragmentShader, '( 1.0 + hmWetSpec * max( hmWet, hmPool ) )');
   };
   mat.customProgramCacheKey = () => 'hm-ground';
   return mat;
@@ -611,10 +633,7 @@ function layPuddles(scene, world, edges) {
     polygonOffsetUnits: -4,
   });
   mat.onBeforeCompile = (shader) => {
-    shader.fragmentShader = shader.fragmentShader.replace(
-      '#include <lights_fragment_end>',
-      '#include <lights_fragment_end>\n\treflectedLight.indirectSpecular *= 2.2;',
-    );
+    shader.fragmentShader = softenGlints(shader.fragmentShader, '2.2');
   };
   mat.customProgramCacheKey = () => 'hm-puddle';
   const puddles = new THREE.InstancedMesh(geo, mat, list.length);
