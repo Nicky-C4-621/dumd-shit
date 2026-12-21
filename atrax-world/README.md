@@ -102,11 +102,15 @@ docs/            architecture, extending, the consciousness study
 
 ## Models
 
-The city's buildings, the knight, travellers, curiosities and furniture are
-modelled in Blender by script (`blender/`), to fixed triangle budgets: about
-50,000 triangles and 2.6 MB in all, so the world stays light on ordinary
-laptops. The built files are committed, so you do not need Blender to run the
-world. To rebuild them after changing a model:
+Everything you see is made in Blender by script (`blender/`): the knight and
+travellers, the landmarks, a kit of gothic and brutalist buildings, the
+cobbles, flagstones and mud (real stones, modelled and baked into textures),
+the graveyards and street clutter, and the sky, a storm-lit panorama with
+dead towers on the horizon. It is built to fixed budgets (about 61,000
+triangles, 3.5 MB of models and 2.8 MB of textures) so the world stays light
+on ordinary laptops. The built files are committed, so you do not need
+Blender to run the world. To rebuild them after changing a model (about a
+two minutes with the sky, or one with `--no-sky`):
 
 ```bash
 pip install bpy==5.3.1        # Blender as a Python module (needs Python 3.13)

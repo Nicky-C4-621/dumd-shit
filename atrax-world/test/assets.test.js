@@ -46,6 +46,26 @@ test('baked textures and the sky exist and match their hashes', () => {
   assert.ok(mb < 6, `${mb.toFixed(1)} MB of textures`);
 });
 
+test('the ground, the building kit and the clutter are built, with their textures', () => {
+  // the client lays the plain city instead if any of these is missing, so a
+  // half-finished build would pass unnoticed without this
+  const sets = ['cobble', 'flagstone', 'mud'].flatMap((s) => ['albedo', 'normal', 'orm'].map((m) => `${s}_${m}`));
+  const facades = ['gothic', 'concrete'].flatMap((f) => [`facade_${f}_albedo`, `facade_${f}_normal`, `facade_${f}_mask`, `facade_${f}_plain_albedo`, `facade_${f}_plain_normal`]);
+  const textures = [...sets, 'macro', ...facades, 'roof_slate_albedo', 'roof_slate_normal'];
+  const missingTex = textures.filter((t) => !manifest.textures?.[t]);
+  assert.deepEqual(missingTex, [], 'textures missing: run npm run assets (without --no-bake)');
+  const models = {
+    ground: ['kerb', 'drain', 'manhole'],
+    buildings: ['narrow', 'tenement', 'corner', 'tower', 'block', 'highrise', 'ruin', 'sil_spire', 'sil_slab', 'sil_crown'].map((v) => `bldg_${v}`),
+    clutter: ['grave_cross', 'grave_slab', 'grave_obelisk', 'fence_iron', 'fence_post', 'tree_dead_a', 'tree_dead_b', 'tree_dead_c',
+      'rubble_a', 'rubble_b', 'column_fallen', 'drum_rusty', 'drum_burning', 'crates', 'bollard', 'steam_vent', 'cable_coil',
+      'cart_broken', 'candles', 'grass_dead'],
+  };
+  for (const [file, names] of Object.entries(models)) {
+    for (const n of names) assert.equal(manifest.assets[n]?.file, file, `${n} should be in ${file}.glb`);
+  }
+});
+
 test('every landmark type, curiosity and item category has a model', () => {
   const world = readContent('world.json');
   const city = readContent('city.json');

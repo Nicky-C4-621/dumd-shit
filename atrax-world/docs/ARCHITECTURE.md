@@ -171,15 +171,21 @@ Beside it:
 
 Plain ES modules and three.js r187 from `node_modules`, served under
 `/vendor/three/` (only its `build/` and `examples/jsm/`), with an import map:
-no bundler. `scene.js` builds the city from the landmark list; `assets.js` loads
-the Blender models (see [EXTENDING.md](EXTENDING.md#3d-models)) and every
-builder falls back to primitives if they are missing. Lighting is a dim
-hemisphere and moonlight, point lights at each place, a small coloured
-environment map for reflections, fog, and a bloom pass that makes the neon
-glow. Names and speech are HTML labels (CSS2DRenderer). The camera stops in
-front of buildings rather than sinking into them.
+no bundler. `scene.js` builds the city: `layout.js` reads the street plan,
+`ground.js`, `buildings.js` and `clutter.js` lay the streets, the buildings
+and the clutter around it, and a builder per landmark type makes the places.
+`assets.js` loads the Blender models and textures (see
+[EXTENDING.md](EXTENDING.md#3d-models)), and everything falls back to
+primitives if they are missing. The sky is a panorama painted in Blender,
+which also lights the reflections; the fog is the colour of its horizon so
+the far city melts into it. Lighting is a dim hemisphere and moonlight from
+where the moon is drawn, point lights at each place, and a bloom pass that
+makes the neon and the lit windows glow. Names and speech are HTML labels
+(CSS2DRenderer). The camera stops in front of buildings rather than sinking
+into them.
 
-The heaviest view costs about 400 draw calls and 90,000 triangles.
+The heaviest view costs about 480 draw calls and 200,000 triangles; the first
+visit downloads about 6.3 MB of models and textures, which the browser keeps.
 
 ## Data
 

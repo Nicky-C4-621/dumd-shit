@@ -2,12 +2,18 @@
   "generator": "blender/build.py",
   "blender": "5.3.1",
   "files": {
-    "characters": "assets/characters.glb?v=f394b05ca7",
-    "city": "assets/city.glb?v=04783f8c12"
+    "characters": "assets/characters.glb?v=fbb6631425",
+    "city": "assets/city.glb?v=7f5db022a3",
+    "ground": "assets/ground.glb?v=b808c0c4e6",
+    "buildings": "assets/buildings.glb?v=525d10bbad",
+    "clutter": "assets/clutter.glb?v=afcf3acb49"
   },
   "bytes": {
     "characters": 336900,
-    "city": 2221924
+    "city": 2221924,
+    "ground": 15912,
+    "buildings": 438424,
+    "clutter": 497068
   },
   "assets": {
     "knight": {
@@ -133,13 +139,189 @@
     "item_relic": {
       "file": "city",
       "triangles": 168
+    },
+    "kerb": {
+      "file": "ground",
+      "triangles": 14
+    },
+    "drain": {
+      "file": "ground",
+      "triangles": 74
+    },
+    "manhole": {
+      "file": "ground",
+      "triangles": 112
+    },
+    "bldg_narrow": {
+      "file": "buildings",
+      "triangles": 452
+    },
+    "bldg_tenement": {
+      "file": "buildings",
+      "triangles": 512
+    },
+    "bldg_corner": {
+      "file": "buildings",
+      "triangles": 542
+    },
+    "bldg_tower": {
+      "file": "buildings",
+      "triangles": 1806
+    },
+    "bldg_block": {
+      "file": "buildings",
+      "triangles": 1072
+    },
+    "bldg_highrise": {
+      "file": "buildings",
+      "triangles": 390
+    },
+    "bldg_ruin": {
+      "file": "buildings",
+      "triangles": 696
+    },
+    "bldg_sil_spire": {
+      "file": "buildings",
+      "triangles": 86
+    },
+    "bldg_sil_slab": {
+      "file": "buildings",
+      "triangles": 116
+    },
+    "bldg_sil_crown": {
+      "file": "buildings",
+      "triangles": 176
+    },
+    "grave_cross": {
+      "file": "clutter",
+      "triangles": 166
+    },
+    "grave_slab": {
+      "file": "clutter",
+      "triangles": 114
+    },
+    "grave_obelisk": {
+      "file": "clutter",
+      "triangles": 130
+    },
+    "fence_iron": {
+      "file": "clutter",
+      "triangles": 88
+    },
+    "fence_post": {
+      "file": "clutter",
+      "triangles": 110
+    },
+    "tree_dead_a": {
+      "file": "clutter",
+      "triangles": 826
+    },
+    "tree_dead_b": {
+      "file": "clutter",
+      "triangles": 834
+    },
+    "tree_dead_c": {
+      "file": "clutter",
+      "triangles": 264
+    },
+    "rubble_a": {
+      "file": "clutter",
+      "triangles": 254
+    },
+    "rubble_b": {
+      "file": "clutter",
+      "triangles": 298
+    },
+    "column_fallen": {
+      "file": "clutter",
+      "triangles": 316
+    },
+    "drum_rusty": {
+      "file": "clutter",
+      "triangles": 156
+    },
+    "drum_burning": {
+      "file": "clutter",
+      "triangles": 244
+    },
+    "crates": {
+      "file": "clutter",
+      "triangles": 192
+    },
+    "bollard": {
+      "file": "clutter",
+      "triangles": 152
+    },
+    "steam_vent": {
+      "file": "clutter",
+      "triangles": 86
+    },
+    "cable_coil": {
+      "file": "clutter",
+      "triangles": 344
+    },
+    "cart_broken": {
+      "file": "clutter",
+      "triangles": 344
+    },
+    "candles": {
+      "file": "clutter",
+      "triangles": 262
+    },
+    "grass_dead": {
+      "file": "clutter",
+      "triangles": 17
     }
   },
-  "totalTriangles": 49466,
+  "totalTriangles": 60711,
   "textures": {
+    "cobble_albedo": "assets/tex/cobble_albedo.jpg?v=b87c7b724d",
+    "cobble_normal": "assets/tex/cobble_normal.jpg?v=23be0340cf",
+    "cobble_orm": "assets/tex/cobble_orm.jpg?v=2a122b6637",
+    "facade_concrete_albedo": "assets/tex/facade_concrete_albedo.jpg?v=39cf956c17",
+    "facade_concrete_mask": "assets/tex/facade_concrete_mask.jpg?v=2fc146a2cb",
+    "facade_concrete_normal": "assets/tex/facade_concrete_normal.jpg?v=c682a58fbd",
+    "facade_concrete_plain_albedo": "assets/tex/facade_concrete_plain_albedo.jpg?v=4307065c20",
+    "facade_concrete_plain_normal": "assets/tex/facade_concrete_plain_normal.jpg?v=94086579e4",
+    "facade_gothic_albedo": "assets/tex/facade_gothic_albedo.jpg?v=7aaafd55d5",
+    "facade_gothic_mask": "assets/tex/facade_gothic_mask.jpg?v=1c24e773f8",
+    "facade_gothic_normal": "assets/tex/facade_gothic_normal.jpg?v=e0325fab35",
+    "facade_gothic_plain_albedo": "assets/tex/facade_gothic_plain_albedo.jpg?v=cc754e06f7",
+    "facade_gothic_plain_normal": "assets/tex/facade_gothic_plain_normal.jpg?v=63b340f55b",
+    "flagstone_albedo": "assets/tex/flagstone_albedo.jpg?v=7a4fc02d11",
+    "flagstone_normal": "assets/tex/flagstone_normal.jpg?v=8291e708d0",
+    "flagstone_orm": "assets/tex/flagstone_orm.jpg?v=44956a6d84",
+    "macro": "assets/tex/macro.jpg?v=508018da02",
+    "mud_albedo": "assets/tex/mud_albedo.jpg?v=21562694a8",
+    "mud_normal": "assets/tex/mud_normal.jpg?v=4228e02adc",
+    "mud_orm": "assets/tex/mud_orm.jpg?v=fb3f715db5",
+    "roof_slate_albedo": "assets/tex/roof_slate_albedo.jpg?v=10f944b233",
+    "roof_slate_normal": "assets/tex/roof_slate_normal.jpg?v=28dff9b170",
     "sky": "assets/tex/sky.jpg?v=179316dc8d"
   },
   "textureBytes": {
+    "cobble_albedo": 127111,
+    "cobble_normal": 384808,
+    "cobble_orm": 92104,
+    "facade_concrete_albedo": 136300,
+    "facade_concrete_mask": 19161,
+    "facade_concrete_normal": 87364,
+    "facade_concrete_plain_albedo": 34348,
+    "facade_concrete_plain_normal": 157486,
+    "facade_gothic_albedo": 176450,
+    "facade_gothic_mask": 46521,
+    "facade_gothic_normal": 109099,
+    "facade_gothic_plain_albedo": 33859,
+    "facade_gothic_plain_normal": 161961,
+    "flagstone_albedo": 125205,
+    "flagstone_normal": 301337,
+    "flagstone_orm": 41231,
+    "macro": 45926,
+    "mud_albedo": 109748,
+    "mud_normal": 60546,
+    "mud_orm": 51797,
+    "roof_slate_albedo": 21798,
+    "roof_slate_normal": 65308,
     "sky": 398161
   }
 }

@@ -231,10 +231,42 @@ def curio_salt_font(coll, mt, x):
 ```
 
 Register it (curiosities and items: add the kind to `CURIOSITY_KINDS` or
-`ITEM_KINDS` in `props.py`; anything else: `build_all` in `architecture.py`),
-give it a budget in `BUDGETS` in `build.py`, and rebuild. The build fails if
-any asset is over its budget, the whole set is over 260,000 triangles, or a
-file is over 6 MB.
+`ITEM_KINDS` in `props.py`; landmarks and the knight: `build_all` in
+`architecture.py` or `characters.py`, with a budget in `BUDGETS` in
+`build.py`), and rebuild. The street furniture, the building kit and the
+clutter live in their own modules, `ground.py`, `buildings.py` and
+`clutter.py`: each has its own `build_all`, `BUDGETS` and `bake_textures`,
+and its own GLB. The build fails if any asset is over its budget, the whole
+set is over 260,000 triangles, or a file is over 6 MB.
+
+### The city around the landmarks
+
+Three client modules dress the city from the street plan, each with a Blender
+module behind it:
+
+- `client/ground.js` (`ground.py`): mud everywhere, cobbled roads, flagstone
+  squares and pavements, kerbs, drains, manholes and puddles. The textures are
+  real stones modelled in Blender and baked into tiling colour, normal and
+  ORM maps (`<set>_albedo`, `_normal`, `_orm`), with a slow dirt-and-wetness
+  map (`macro`) over everything so wet patches catch the neon. A paved area
+  marked `"kind": "pavement"` runs beside a road and keeps its kerbs; any
+  other paved area is a square, and roads lose their kerbs inside it.
+- `client/buildings.js` (`buildings.py`): seven building types (narrow,
+  tenement, corner, tower, block, highrise, ruin) and three far silhouettes,
+  with baked gothic and brutalist facades. The buildings line the roads, fill
+  the open ground and ring the city; their windows are lit in the shader
+  (about one in five, mostly amber, a few flickering), and each copy can be a
+  few storeys taller than the model.
+- `client/clutter.js` (`clutter.py`): graveyards with railings, graves, dead
+  trees and candles; drums (some burning), crates, rubble, cable and carts
+  against the walls; bollards, steam vents and dead grass.
+
+Each places things with `layout.isClear` and takes them with `layout.claim`,
+so they never land on a road, a landmark or each other; each is seeded, so
+the city is the same on every visit. Each draws every copy of a model in one
+draw call (`instanceAsset` in `client/util.js`), and adds no lights. Without
+the models (`?noassets`) the ground and buildings fall back to the plain city
+and the clutter is left out.
 
 ### Conventions the client relies on
 
@@ -255,8 +287,11 @@ file is over 6 MB.
 ### Budgets, and why
 
 Everything is in view at once at night across a 250 m city, on whatever
-laptop a visitor has. The current set is about 50,000 triangles and 2.6 MB
-(the city draws about 90,000 triangles in its busiest view, with instancing).
+laptop a visitor has. The current set is about 61,000 triangles in 3.5 MB of
+models, plus 2.8 MB of textures and the sky. With instancing, the busiest view
+(above the city) draws about 200,000 triangles in about 480 draw calls; a
+street view draws about 150,000 in 300. The tests fail if the textures pass
+6 MB.
 Prefer silhouette over detail: a few well-placed pinnacles read better in the
 fog than a thousand small bevels. The pip build of `bpy` cannot compress
 meshes (no Draco or meshopt); if the files grow large, run them through

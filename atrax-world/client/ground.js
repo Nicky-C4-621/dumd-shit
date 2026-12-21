@@ -721,14 +721,14 @@ function groundTexture() {
 function buildPlainGround(scene) {
   const ground = new THREE.Mesh(
     new THREE.PlaneGeometry(420, 420),
-    new THREE.MeshStandardMaterial({ map: groundTexture(), color: 0x9aa0b0, roughness: 0.32, metalness: 0.55 }),
+    new THREE.MeshStandardMaterial({ map: groundTexture(), color: 0x7a8090, roughness: 0.55, metalness: 0.25 }),
   );
   ground.rotation.x = -Math.PI / 2;
   scene.add(ground);
 
   // Puddles: darker, glossier discs that catch the neon.
   // (one instanced mesh: a single draw call for all of them)
-  const puddleMat = new THREE.MeshStandardMaterial({ color: 0x05060a, roughness: 0.05, metalness: 0.9 });
+  const puddleMat = new THREE.MeshStandardMaterial({ color: 0x05060a, roughness: 0.12, metalness: 0.6 });
   const puddles = new THREE.InstancedMesh(new THREE.CircleGeometry(1, 20), puddleMat, 70);
   const flat = new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(1, 0, 0), -Math.PI / 2);
   const pm = new THREE.Matrix4();
