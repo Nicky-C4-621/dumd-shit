@@ -23,8 +23,8 @@ A **landmark** is a place Atrax can walk to, inspect and remember:
 
 `type` picks the client builder (`gate`, `cathedral`, `market`, `pool`,
 `antenna`, `shrine`, `well`, `shop`, `home`); an unknown type gets a glowing
-monolith until you write one. Keep landmarks clear of the processional road
-(|x| < 9 between z = -40 and 80) and of each other.
+monolith until you write one. Keep landmarks off the roads (below) and clear
+of each other; `npm test` checks the roads.
 
 A **curiosity** is a small hidden thing that `look_around` can reveal within
 22 m. Give it an `id`, `name`, `x`, `z` and a `description`; with a Blender
@@ -32,6 +32,35 @@ model named `curio_<id>` it appears in the world, otherwise it is a faint
 floating mote.
 
 `weather` is the list the bells-and-weather plugin cycles through.
+
+### Streets: `ground`
+
+The street plan says where the cobbles run, so the ground, the buildings and
+the clutter all follow it:
+
+```json
+"ground": {
+  "roads": [
+    { "name": "Lantern Street", "width": 6, "points": [[-4.5, 36], [-74, 36]] }
+  ],
+  "paved": [
+    { "name": "Market square", "shape": "rect", "x": -58, "z": 9, "w": 38, "d": 41 },
+    { "name": "Well plaza", "shape": "circle", "x": -14, "z": 22, "r": 7 },
+    { "name": "Pool walk", "shape": "ring", "x": 62, "z": 6, "r0": 19.5, "r1": 25 }
+  ]
+}
+```
+
+A road is a polyline of `[x, z]` points with a width in metres; a paved area
+is a `rect` (centre and size), a `circle` or a `ring`. Everything else is mud,
+moss and grave-dirt. A new landmark usually wants a short road or a yard to
+reach it. `client/layout.js` reads the plan for the builders:
+`layout.onRoad(x, z, pad)`, `layout.onPaved(x, z)`, `layout.isClear(x, z, r)`
+(off the roads, landmarks and curiosities, and not taken), and
+`layout.claim(x, z, r)` so two builders don't put things in the same spot.
+
+`lamps` are `[x, z]` street lamps: put them beside a road, never on it (the
+tests check both).
 
 ## Shops, wares and the home: `content/city.json`
 
@@ -142,8 +171,32 @@ python3 blender/build.py --blend city.blend   # save the scene to open in Blende
 ```
 
 `blender -b -P blender/build.py -- [options]` works too with a Blender install.
-The output is `client/assets/characters.glb`, `city.glb` and `manifest.json`;
-commit them, so nobody needs Blender to run the world.
+The output is in `client/assets/`: one GLB per group (`characters`, `city`,
+`ground`, `buildings`, `clutter`), the baked textures and the sky in `tex/`,
+and `manifest.json`, which lists every file with its hash. Commit them, so
+nobody needs Blender to run the world. `--no-sky` skips the sky (it takes
+about 40 s) and keeps the last one; `--no-bake` skips the texture bakes.
+
+### The sky
+
+`blender/hmkit/sky.py` renders the sky as one 4096×2048 equirectangular
+panorama, from a panoramic camera standing in the middle of the city:
+
+- the storm deck: noise projected onto a flat ceiling so the clouds shrink
+  toward the horizon, lit from below by the city's neon (teal, magenta, ember
+  and bile, in patches);
+- the moon (`MOON_DIR`, in three.js axes) with a faint halo and a silver
+  lining on the clouds near it, and a few stars where the clouds break;
+- 420 dead towers, spires, masts and smokestacks 650 to 1700 m out, with lit
+  windows, red beacons and fires, and three colossi behind them, all fading
+  into the horizon haze.
+
+Every material is pure emission, so the render has no lights and no noise.
+The client uses the image as the background and as the source of
+reflections. Two values must match between `sky.py` and `client/main.js`:
+`HAZE` (the horizon colour, which is also the fog colour, so far buildings
+melt into the sky) and `MOON_DIR` (where the moonlight comes from). Change
+them together.
 
 ### How the kit works
 
