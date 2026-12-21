@@ -142,10 +142,12 @@ export function createFx(scene, camera, { hemi, moon, world }) {
       const f = flash * (Math.random() > 0.3 ? 1 : 0.2);
       hemi.intensity = baseHemi + f * 4;
       moon.intensity = baseMoon + f * 3;
+      scene.backgroundIntensity = 1 + f * 2.2; // the clouds light up from inside
       flash = Math.max(0, flash - dt * 2.5);
     } else {
       hemi.intensity = baseHemi;
       moon.intensity = baseMoon;
+      scene.backgroundIntensity = 1;
     }
 
     for (let i = rings.length - 1; i >= 0; i--) {

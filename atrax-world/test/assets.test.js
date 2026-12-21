@@ -32,6 +32,20 @@ test('manifest files exist and their ?v= hashes match their bytes', () => {
   }
 });
 
+test('baked textures and the sky exist and match their hashes', () => {
+  const textures = manifest.textures || {};
+  assert.ok(textures.sky, 'the sky panorama (blender/hmkit/sky.py)');
+  for (const [name, url] of Object.entries(textures)) {
+    const [rel, query] = url.split('?');
+    const data = fs.readFileSync(path.join(ROOT, 'client', rel));
+    assert.equal(data.length, manifest.textureBytes[name], `${name} size`);
+    const sha = crypto.createHash('sha1').update(data).digest('hex').slice(0, 10);
+    assert.equal(query, `v=${sha}`, `${name} hash: rebuild with npm run assets`);
+  }
+  const mb = Object.values(manifest.textureBytes || {}).reduce((s, b) => s + b, 0) / 1e6;
+  assert.ok(mb < 6, `${mb.toFixed(1)} MB of textures`);
+});
+
 test('every landmark type, curiosity and item category has a model', () => {
   const world = readContent('world.json');
   const city = readContent('city.json');

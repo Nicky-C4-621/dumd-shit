@@ -140,21 +140,24 @@ def _world(scene):
     wisp = N.noise(plane, 5.5, detail=6, rough=0.6, w=9.1).outputs["Fac"]
     dens = N.math("ADD", N.math("MULTIPLY", body, 0.75), N.math("MULTIPLY", wisp, 0.25))
     dens = N.math("ADD", dens, N.math("MULTIPLY", N.math("SUBTRACT", cover, 0.5), 0.55))
-    dens = N.smooth(dens, 0.38, 0.66)  # 0 = clear gap, 1 = thick cloud
+    dens = N.smooth(dens, 0.40, 0.63)  # 0 = clear gap, 1 = thick cloud
 
     # city glow on the cloud base: strongest overhead, coloured by district
     r2 = N.math("ADD", N.math("MULTIPLY", px, px), N.math("MULTIPLY", py, py))
     overhead = N.math("DIVIDE", 1.0, N.math("ADD", 1.0, N.math("MULTIPLY", r2, 0.55)))
     region = N.noise(plane, 0.22, detail=1, rough=0.3, w=7.7).outputs["Fac"]
     region2 = N.noise(plane, 0.31, detail=1, rough=0.3, w=2.3).outputs["Fac"]
-    magenta = N.rgb((0.42, 0.035, 0.22))
+    magenta = N.rgb((0.5, 0.04, 0.26))
     teal = N.rgb((0.02, 0.22, 0.26))
     bile = N.rgb((0.16, 0.24, 0.03))
-    glow_col = N.mix(N.smooth(region, 0.42, 0.62), teal, magenta)
+    glow_col = N.mix(N.smooth(region, 0.36, 0.56), teal, magenta)
     glow_col = N.mix(N.math("MULTIPLY", N.smooth(region2, 0.6, 0.75), 0.7), glow_col, bile)
+    ember = N.rgb((0.55, 0.12, 0.02))
+    region3 = N.noise(plane, 0.27, detail=1, rough=0.3, w=5.1).outputs["Fac"]
+    glow_col = N.mix(N.math("MULTIPLY", N.smooth(region3, 0.62, 0.78), 0.8), glow_col, ember)
     lit = N.math("ADD", 0.08, N.math("MULTIPLY", overhead, 0.92))
     base_shade = N.math("ADD", 0.25, N.math("MULTIPLY", body, 0.75))  # lumpy undersides
-    cloud = N.scale_col(glow_col, N.math("MULTIPLY", N.math("MULTIPLY", lit, base_shade), 0.11))
+    cloud = N.scale_col(glow_col, N.math("MULTIPLY", N.math("MULTIPLY", lit, base_shade), 0.16))
     cloud = N.vmath("ADD", cloud, N.rgb(tuple(c * 0.55 for c in HAZE)))
 
     # --- the moon, mostly drowned
@@ -164,15 +167,15 @@ def _world(scene):
     r_moon = math.radians(2.1)
     disc = N.smooth(cosang, math.cos(r_moon * 1.04), math.cos(r_moon * 0.96))
     maria = N.noise(d, 90.0, detail=4, rough=0.6, w=3.0).outputs["Fac"]
-    moon_col = N.scale_col(N.rgb((0.78, 0.84, 1.0)), N.math("ADD", 0.55, N.math("MULTIPLY", maria, 0.55)))
+    moon_col = N.scale_col(N.rgb((0.62, 0.68, 0.85)), N.math("ADD", 0.5, N.math("MULTIPLY", maria, 0.5)))
     halo_tight = N.math("POWER", N.math("MAXIMUM", cosang, 0.0), 900.0)
     halo_wide = N.math("POWER", N.math("MAXIMUM", cosang, 0.0), 30.0)
-    halo = N.math("ADD", N.math("MULTIPLY", halo_tight, 0.35), N.math("MULTIPLY", halo_wide, 0.035))
+    halo = N.math("ADD", N.math("MULTIPLY", halo_tight, 0.1), N.math("MULTIPLY", halo_wide, 0.011))
     see_moon = N.math("SUBTRACT", 1.0, N.math("MULTIPLY", dens, 0.86))
     moon_lit = N.math("MULTIPLY", disc, see_moon)
     # silver lining: cloud edges near the moon
     edge = N.math("MULTIPLY", dens, N.math("SUBTRACT", 1.0, dens))
-    lining = N.math("MULTIPLY", N.math("MULTIPLY", edge, 4.0), N.math("MULTIPLY", halo_wide, 0.35))
+    lining = N.math("MULTIPLY", N.math("MULTIPLY", edge, 4.0), N.math("MULTIPLY", halo_wide, 0.12))
 
     # --- the sky behind: near-black zenith, a few stars in the breaks
     zenith = N.rgb((0.0012, 0.0014, 0.0032))
@@ -200,9 +203,9 @@ def _world(scene):
     return world
 
 
-def _skyline_material():
+def _skyline_material(windows=True, name="hm_skyline", haze_k=0.00055, lit=0.93):
     """Silhouette stone with a few lit windows, melting into haze with distance and height."""
-    m = bpy.data.materials.new("hm_skyline")
+    m = bpy.data.materials.new(name)
     nt = m.node_tree
     for nd in list(nt.nodes):
         nt.nodes.remove(nd)
@@ -224,21 +227,21 @@ def _skyline_material():
     brick.offset = 0.0
     cell = N.node("ShaderNodeTexWhiteNoise", Vector=N.vmath("FLOOR", N.vmath("DIVIDE", wc, (3.2, 4.2, 1.0))), _noise_dimensions="3D")
     pick = cell.outputs["Value"]
-    on = N.math("MULTIPLY", N.math("GREATER_THAN", pick, 0.93), N.math("SUBTRACT", 1.0, brick.outputs["Fac"]))
+    on = N.math("MULTIPLY", N.math("GREATER_THAN", pick, lit), N.math("SUBTRACT", 1.0, brick.outputs["Fac"]))
     warm = N.rgb((1.0, 0.55, 0.22))
     cyan = N.rgb((0.3, 0.9, 1.0))
     mag = N.rgb((1.0, 0.25, 0.6))
     wcol = N.mix(N.math("GREATER_THAN", pick, 0.985), warm, cyan)
     wcol = N.mix(N.math("LESS_THAN", N.math("FRACT", N.math("MULTIPLY", pick, 37.0)), 0.18), wcol, mag)
-    win = N.scale_col(wcol, N.math("MULTIPLY", on, 0.42))
+    win = N.scale_col(wcol, N.math("MULTIPLY", on, 0.42 if windows else 0.0))
     stone = N.rgb((0.0016, 0.0016, 0.0024))
     body = N.vmath("ADD", stone, win)
     # haze by distance from the camera and by height above the ground
     cam = N.node("ShaderNodeCameraData")
     dist = cam.outputs["View Distance"]
-    far = N.math("SUBTRACT", 1.0, N.math("EXPONENT", N.math("MULTIPLY", dist, -0.0011)))
+    far = N.math("SUBTRACT", 1.0, N.math("EXPONENT", N.math("MULTIPLY", dist, -haze_k)))
     low = N.math("EXPONENT", N.math("MULTIPLY", N.math("MAXIMUM", sep.outputs["Z"], 0.0), -0.016))
-    f = N.math("MINIMUM", N.math("ADD", N.math("MULTIPLY", far, 0.78), N.math("MULTIPLY", low, 0.45)), 0.97)
+    f = N.math("MINIMUM", N.math("ADD", N.math("MULTIPLY", far, 0.7), N.math("MULTIPLY", low, 0.5)), 0.96)
     col = N.mix(f, body, N.rgb(HAZE))
     em = N.node("ShaderNodeEmission", Color=col, Strength=1.0)
     N.l.new(em.outputs[0], out.inputs["Surface"])
@@ -264,16 +267,18 @@ def _skyline(scene, seed=1666):
 
     rng = np.random.default_rng(seed)
     bm = bmesh.new()
+    giants = bmesh.new()
     lights = bmesh.new()
     glow = bmesh.new()
 
-    def box(cx, cy, w, d, z0, h, rot):
+    def box(cx, cy, w, d, z0, h, rot, target=None):
+        target = bm if target is None else target
         m = (
             __import__("mathutils").Matrix.Translation((cx, cy, z0 + h / 2))
             @ __import__("mathutils").Matrix.Rotation(rot, 4, "Z")
             @ __import__("mathutils").Matrix.Diagonal((w, d, h, 1))
         )
-        bmesh.ops.create_cube(bm, size=1.0, matrix=m)
+        bmesh.ops.create_cube(target, size=1.0, matrix=m)
 
     def cone(target, cx, cy, r, z0, h, segs=4, rot=0.0):
         m = __import__("mathutils").Matrix.Translation((cx, cy, z0 + h / 2)) @ __import__("mathutils").Matrix.Rotation(rot, 4, "Z")
@@ -331,20 +336,26 @@ def _skyline(scene, seed=1666):
         a = math.radians(angle_deg)
         cx, cy = math.cos(a) * dist, math.sin(a) * dist
         rot = a + math.pi / 2
-        box(cx, cy, 260 * scale, 160 * scale, -40, 260 * scale, rot)
-        box(cx, cy, 150 * scale, 120 * scale, 220 * scale, 180 * scale, rot)
-        for s in (-1, 1):
-            off = 140 * scale
-            ox, oy = cx + math.cos(rot) * s * off, cy + math.sin(rot) * s * off
-            box(ox, oy, 60 * scale, 60 * scale, -40, 520 * scale, rot)
-            cone(bm, ox, oy, 45 * scale, 480 * scale, 260 * scale, 8, rot)
+        G = giants
+        box(cx, cy, 300 * scale, 180 * scale, -40, 380 * scale, rot, G)
+        box(cx, cy, 170 * scale, 130 * scale, 340 * scale, 260 * scale, rot, G)
+        cone(G, cx, cy, 110 * scale, 600 * scale, 220 * scale, 4, rot)
+        for s_ in (-1, 1):
+            for k, off in enumerate((160, 250)):
+                ox = cx + math.cos(rot) * s_ * off * scale
+                oy = cy + math.sin(rot) * s_ * off * scale
+                th = (780 - k * 220) * scale
+                box(ox, oy, 56 * scale, 56 * scale, -40, th, rot, G)
+                cone(G, ox, oy, 44 * scale, th - 40, 300 * scale, 8, rot)
+                if k == 0:
+                    beacon(lights, ox, oy, th + 262 * scale, 6)
         if spire:
-            cone(bm, cx, cy, 70 * scale, 400 * scale, spire * scale, 8, rot)
-            beacon(lights, cx, cy, 400 * scale + spire * scale, 5)
+            cone(G, cx, cy, 60 * scale, 800 * scale, spire * scale, 8, rot)
+            beacon(lights, cx, cy, 800 * scale + spire * scale - 30, 7)
 
-    colossus(90, 2300, 1.0, 620)  # blender +y is three -z: north, behind the cathedral
-    colossus(-15, 2600, 0.8, 0)
-    colossus(215, 2100, 0.9, 380)
+    colossus(90, 2600, 1.5, 700)  # blender +y is three -z: north, behind the cathedral
+    colossus(-20, 3000, 1.2, 0)
+    colossus(205, 2700, 1.3, 520)
 
     def to_obj(b, name, mat):
         me = bpy.data.meshes.new(name)
@@ -356,13 +367,14 @@ def _skyline(scene, seed=1666):
         return ob
 
     to_obj(bm, "skyline", _skyline_material())
+    to_obj(giants, "colossi", _skyline_material(name="hm_colossi", haze_k=0.00028, lit=0.985))
     to_obj(lights, "beacons", _light_material("beacon", (1.0, 0.05, 0.04), 2.2))
     to_obj(glow, "stack_fire", _light_material("stack_fire", (1.0, 0.32, 0.06), 1.6))
 
     # The land under it all, hazed like everything else.
     gb = bmesh.new()
     bmesh.ops.create_grid(gb, x_segments=1, y_segments=1, size=6000, matrix=__import__("mathutils").Matrix.Translation((0, 0, -40)))
-    to_obj(gb, "ground", _skyline_material())
+    to_obj(gb, "ground", _skyline_material(windows=False, name="hm_skyline_ground"))
 
 
 def render_sky(path, width=4096, samples=12):

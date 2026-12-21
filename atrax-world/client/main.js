@@ -44,27 +44,34 @@ labels.domElement.style.inset = '0';
 labels.domElement.style.pointerEvents = 'none';
 container.appendChild(labels.domElement);
 
+// The fog is the colour of the sky's horizon haze (blender/hmkit/sky.py
+// HAZE_SRGB), so the far towers melt into the sky rather than into black.
+const HAZE = 0x1b1826;
+const MOON_DIR = new THREE.Vector3(-0.55, 0.42, -0.72).normalize(); // where sky.py hangs the moon
 const scene = new THREE.Scene();
-scene.background = new THREE.Color(0x04050a);
-scene.fog = new THREE.FogExp2(0x070810, 0.017);
+scene.background = new THREE.Color(0x07070d);
+scene.fog = new THREE.FogExp2(HAZE, 0.017);
 const camera = new THREE.PerspectiveCamera(62, window.innerWidth / window.innerHeight, 0.1, 600);
 camera.position.set(0, 8, 80);
 
 const hemi = new THREE.HemisphereLight(0x3a4868, 0x07070b, 0.6);
 const moon = new THREE.DirectionalLight(0x9db4ff, 0.5);
-moon.position.set(-60, 90, -40);
+moon.position.copy(MOON_DIR).multiplyScalar(120);
 scene.add(hemi, moon);
-// A pale moon, mostly drowned in cloud.
+// A pale moon, mostly drowned in cloud (only until the painted sky arrives).
 const moonDisc = new THREE.Mesh(new THREE.CircleGeometry(9, 32), new THREE.MeshBasicMaterial({ color: 0xc8d4ff, fog: false, transparent: true, opacity: 0.35 }));
-moonDisc.position.set(-160, 140, -260);
+moonDisc.position.copy(MOON_DIR).multiplyScalar(320);
 moonDisc.lookAt(0, 0, 0);
 scene.add(moonDisc);
 
 // A dim, coloured environment for reflections: a black room with a few neon
 // panels and an overcast sky, so plate and wet iron catch the city's light.
-function neonEnvironment() {
+// With the Blender sky, the room is the sky itself, so wet stone mirrors the
+// storm deck and the moon as well as the neon.
+function neonEnvironment(sky = null) {
   const env = new THREE.Scene();
-  env.add(new THREE.Mesh(new THREE.BoxGeometry(20, 20, 20), new THREE.MeshBasicMaterial({ color: 0x06070c, side: THREE.BackSide })));
+  if (sky) env.background = sky;
+  else env.add(new THREE.Mesh(new THREE.BoxGeometry(20, 20, 20), new THREE.MeshBasicMaterial({ color: 0x06070c, side: THREE.BackSide })));
   const panel = (color, strength, pos, w, h) => {
     const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ color: new THREE.Color(color).multiplyScalar(strength), side: THREE.DoubleSide }));
     m.position.set(...pos);
@@ -76,7 +83,7 @@ function neonEnvironment() {
   panel(0xc06bff, 1.8, [3, 3, 9], 5, 1);
   panel(0xffb36b, 2.2, [-4, 0.5, -9], 2, 2);
   panel(0x9dff4f, 1.5, [9, 3, 6], 1.5, 3);
-  panel(0x3a4868, 1.6, [0, 9.5, 0], 14, 14); // the low cloud
+  if (!sky) panel(0x3a4868, 1.6, [0, 9.5, 0], 14, 14); // the low cloud
   const pmrem = new THREE.PMREMGenerator(renderer);
   const tex = pmrem.fromScene(env, 0.04).texture;
   pmrem.dispose();
@@ -84,6 +91,18 @@ function neonEnvironment() {
 }
 scene.environment = neonEnvironment();
 scene.environmentIntensity = 0.35;
+
+// The Blender-rendered panorama (blender/hmkit/sky.py): storm deck, moon,
+// and the dead megastructures beyond the walls.
+function useSky(sky) {
+  if (!sky) return;
+  sky.mapping = THREE.EquirectangularReflectionMapping;
+  scene.background = sky;
+  scene.remove(moonDisc);
+  const old = scene.environment;
+  scene.environment = neonEnvironment(sky);
+  old?.dispose();
+}
 
 // The Blender models start loading now, while the visitor reads the gate.
 // ?noassets builds the plainer primitive city instead (lighter, for weak machines).
@@ -274,6 +293,7 @@ function onWelcome(msg) {
   $('join').hidden = true;
   $('hud').hidden = false;
   built = buildWorld(scene, world, assets);
+  useSky(assets?.texture('sky'));
   fx = createFx(scene, camera, { hemi, moon, world });
   fx.onThunder = () => audio.thunder();
   setWeather(msg.weather);

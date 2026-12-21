@@ -2,8 +2,8 @@
   "generator": "blender/build.py",
   "blender": "5.3.1",
   "files": {
-    "characters": "assets/characters.glb?v=26641f8852",
-    "city": "assets/city.glb?v=67f9af8892"
+    "characters": "assets/characters.glb?v=f394b05ca7",
+    "city": "assets/city.glb?v=04783f8c12"
   },
   "bytes": {
     "characters": 336900,
@@ -135,5 +135,11 @@
       "triangles": 168
     }
   },
-  "totalTriangles": 49466
+  "totalTriangles": 49466,
+  "textures": {
+    "sky": "assets/tex/sky.jpg?v=179316dc8d"
+  },
+  "textureBytes": {
+    "sky": 398161
+  }
 }
