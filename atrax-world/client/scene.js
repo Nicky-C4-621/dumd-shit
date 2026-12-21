@@ -1,100 +1,16 @@
-// Builds Hollowmere: wet black streets, gothic towers with dying neon,
-// and the landmarks described in content/world.json. Landmark builders are
+// Builds Hollowmere: the landmarks described in content/world.json, the
+// lamps and curiosities, and (through ground.js, buildings.js and clutter.js)
+// the streets, towers and clutter between them. Landmark builders are
 // keyed by `type`, so new content types only need a new builder here.
 import * as THREE from 'three';
-
-export function mulberry32(seed) {
-  return function () {
-    seed |= 0;
-    seed = (seed + 0x6d2b79f5) | 0;
-    let t = Math.imul(seed ^ (seed >>> 15), 1 | seed);
-    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
-    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
-  };
-}
+import { mulberry32, canvasTexture, glyphTexture, SIGILS } from './util.js';
+import { createLayout } from './layout.js';
+import { buildGround } from './ground.js';
+import { buildBuildings } from './buildings.js';
+import { buildClutter } from './clutter.js';
 
 const rand = mulberry32(1666);
 const pick = (a) => a[Math.floor(rand() * a.length)];
-
-function canvasTexture(w, h, draw, { repeat = null, srgb = true } = {}) {
-  const c = document.createElement('canvas');
-  c.width = w;
-  c.height = h;
-  draw(c.getContext('2d'), w, h);
-  const tex = new THREE.CanvasTexture(c);
-  if (srgb) tex.colorSpace = THREE.SRGBColorSpace;
-  if (repeat) {
-    tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
-    tex.repeat.set(repeat[0], repeat[1]);
-  }
-  tex.anisotropy = 4;
-  return tex;
-}
-
-function windowsTexture() {
-  return canvasTexture(64, 128, (g, w, h) => {
-    g.fillStyle = '#000';
-    g.fillRect(0, 0, w, h);
-    for (let y = 4; y < h - 4; y += 8) {
-      for (let x = 4; x < w - 4; x += 8) {
-        const r = rand();
-        if (r < 0.16) {
-          g.fillStyle = `rgba(255,255,255,${0.35 + rand() * 0.65})`;
-          g.fillRect(x, y, 4, 5);
-        } else if (r < 0.2) {
-          g.fillStyle = 'rgba(255,255,255,0.12)';
-          g.fillRect(x, y, 4, 5);
-        }
-      }
-    }
-  });
-}
-
-function groundTexture() {
-  return canvasTexture(
-    256,
-    256,
-    (g, w, h) => {
-      g.fillStyle = '#0b0c11';
-      g.fillRect(0, 0, w, h);
-      for (let i = 0; i < 2200; i++) {
-        const v = 8 + Math.floor(rand() * 14);
-        g.fillStyle = `rgb(${v},${v},${v + 4})`;
-        g.fillRect(rand() * w, rand() * h, 2, 2);
-      }
-      g.strokeStyle = 'rgba(0,0,0,0.85)';
-      g.lineWidth = 2;
-      for (let y = 0; y <= h; y += 32) {
-        const off = (y / 32) % 2 ? 16 : 0;
-        g.beginPath();
-        g.moveTo(0, y);
-        g.lineTo(w, y);
-        g.stroke();
-        for (let x = off; x <= w; x += 32) {
-          g.beginPath();
-          g.moveTo(x, y);
-          g.lineTo(x, y + 32);
-          g.stroke();
-        }
-      }
-    },
-    { repeat: [70, 70] },
-  );
-}
-
-function glyphTexture(color, text) {
-  return canvasTexture(256, 64, (g, w, h) => {
-    g.fillStyle = 'rgba(0,0,0,0)';
-    g.clearRect(0, 0, w, h);
-    g.font = 'bold 40px serif';
-    g.textAlign = 'center';
-    g.textBaseline = 'middle';
-    g.shadowColor = color;
-    g.shadowBlur = 12;
-    g.fillStyle = color;
-    g.fillText(text, w / 2, h / 2);
-  });
-}
 
 // The Blender models (client/assets.js), or null to build everything from
 // primitives. Set by buildWorld; item props and inscription stones use it too.
@@ -104,123 +20,19 @@ export function useAssets(assets) {
   lib = assets;
 }
 
-const SIGILS = ['ᚦᛟᛞ', '⛧ VOID', 'ᛉ OHM', '死 SIGNAL', 'NOX', 'ᚱᛖᛞ', 'REQUIEM', '∴ NULL', 'VIGIL', '冥 NET', 'ᛗᛖᛗ', 'ASH'];
-
 export function buildWorld(scene, world, assets = null) {
   useAssets(assets);
   const colliders = []; // { x, z, r }
   const animated = []; // fn(t, dt)
   const lights = {};
 
-  // ---------- ground ----------
-  const ground = new THREE.Mesh(
-    new THREE.PlaneGeometry(420, 420),
-    new THREE.MeshStandardMaterial({ map: groundTexture(), color: 0x9aa0b0, roughness: 0.32, metalness: 0.55 }),
-  );
-  ground.rotation.x = -Math.PI / 2;
-  scene.add(ground);
-
-  // Puddles: darker, glossier discs that catch the neon.
-  // (one instanced mesh: a single draw call for all of them)
-  const puddleMat = new THREE.MeshStandardMaterial({ color: 0x05060a, roughness: 0.05, metalness: 0.9 });
-  const puddles = new THREE.InstancedMesh(new THREE.CircleGeometry(1, 20), puddleMat, 70);
-  const flat = new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(1, 0, 0), -Math.PI / 2);
-  const pm = new THREE.Matrix4();
-  for (let i = 0; i < 70; i++) {
-    const r = 0.8 + rand() * 2.6;
-    const pos = new THREE.Vector3((rand() - 0.5) * 220, 0.01, (rand() - 0.5) * 220);
-    puddles.setMatrixAt(i, pm.compose(pos, flat, new THREE.Vector3(r, r * (0.5 + rand()), 1)));
-  }
-  scene.add(puddles);
-
-  // ---------- towers ----------
-  const keepClear = (x, z, pad) => {
-    if (Math.abs(x) < 9 && z > -40 && z < 80) return false; // the processional road
-    for (const l of world.landmarks) if (Math.hypot(x - l.x, z - l.z) < l.radius + pad) return false;
-    for (const c of world.curiosities || []) if (Math.hypot(x - c.x, z - c.z) < 6) return false;
-    for (const c of colliders) if (Math.hypot(x - c.x, z - c.z) < c.r + 4) return false;
-    return true;
-  };
-  const tints = [0x9dff4f, 0xff2a3d, 0x7df9ff, 0xc06bff];
-  const winTex = windowsTexture();
-  const towers = tints.map(
-    (tint) =>
-      new THREE.InstancedMesh(
-        new THREE.BoxGeometry(1, 1, 1),
-        new THREE.MeshStandardMaterial({ color: 0x0d0e14, roughness: 0.75, metalness: 0.35, emissive: tint, emissiveMap: winTex, emissiveIntensity: 0.9 }),
-        90,
-      ),
-  );
-  // Roof crowns: the Blender parapet-and-spire, instanced, or a plain cone.
-  const crown = lib?.mesh('tower_crown');
-  const spireMesh = crown
-    ? new THREE.InstancedMesh(crown.geometry.clone().applyMatrix4(crown.matrix), crown.material, 200)
-    : new THREE.InstancedMesh(new THREE.ConeGeometry(1, 1, 4), new THREE.MeshStandardMaterial({ color: 0x08090d, roughness: 0.6, metalness: 0.5 }), 200);
-  const counts = tints.map(() => 0);
-  let spires = 0;
-  const m = new THREE.Matrix4();
-  const q = new THREE.Quaternion();
-  const placeTower = (x, z, w, d, h) => {
-    const k = Math.floor(rand() * tints.length);
-    if (counts[k] >= 90) return;
-    q.setFromAxisAngle(new THREE.Vector3(0, 1, 0), (rand() - 0.5) * 0.3);
-    m.compose(new THREE.Vector3(x, h / 2, z), q, new THREE.Vector3(w, h, d));
-    towers[k].setMatrixAt(counts[k]++, m);
-    colliders.push({ x, z, r: Math.max(w, d) * 0.62 });
-    if (rand() < 0.45 && spires < 200) {
-      const sh = 4 + rand() * 10;
-      if (crown) m.compose(new THREE.Vector3(x, h, z), q, new THREE.Vector3(w, Math.min(w, d) * (0.5 + sh / 14), d));
-      else m.compose(new THREE.Vector3(x, h + sh / 2, z), q.identity(), new THREE.Vector3(w * 0.45, sh, d * 0.45));
-      spireMesh.setMatrixAt(spires++, m);
-    }
-    // A neon sign on some towers, half of them failing.
-    if (rand() < 0.35) {
-      const color = '#' + tints[k].toString(16).padStart(6, '0');
-      const sign = new THREE.Mesh(
-        new THREE.PlaneGeometry(5, 1.25),
-        new THREE.MeshBasicMaterial({ map: glyphTexture(color, pick(SIGILS)), transparent: true, side: THREE.DoubleSide, toneMapped: false }),
-      );
-      const face = Math.floor(rand() * 4);
-      const ang = (face * Math.PI) / 2;
-      sign.position.set(x + Math.sin(ang) * (d / 2 + 0.05), 5 + rand() * Math.min(h - 6, 18), z + Math.cos(ang) * (w / 2 + 0.05));
-      sign.rotation.y = ang;
-      scene.add(sign);
-      if (rand() < 0.5) {
-        const phase = rand() * 10;
-        animated.push((t) => {
-          const f = Math.sin(t * 13 + phase) + Math.sin(t * 3.1 + phase * 2);
-          sign.material.opacity = f > 1.2 ? 0.15 : 1;
-        });
-      }
-    }
-  };
-  // Outer wall of tall towers, then a scatter inside.
-  for (let i = 0; i < 400 && colliders.length < 160; i++) {
-    const edge = rand() < 0.5;
-    let x;
-    let z;
-    if (edge) {
-      const side = Math.floor(rand() * 4);
-      const a = (rand() - 0.5) * 250;
-      const b = 98 + rand() * 25;
-      [x, z] = side === 0 ? [a, -b] : side === 1 ? [a, b] : side === 2 ? [-b, a] : [b, a];
-    } else {
-      x = (rand() - 0.5) * 190;
-      z = (rand() - 0.5) * 190;
-    }
-    const w = 5 + rand() * 9;
-    const d = 5 + rand() * 9;
-    if (!keepClear(x, z, 7)) continue;
-    const h = edge ? 30 + rand() * 50 : 10 + rand() * 26;
-    placeTower(x, z, w, d, h);
-  }
-  towers.forEach((t, i) => {
-    t.count = counts[i];
-    t.instanceMatrix.needsUpdate = true;
-    scene.add(t);
-  });
-  spireMesh.count = spires;
-  scene.add(spireMesh);
+  // ---------- the ground plan, ground, buildings and street clutter ----------
+  // Each lives in its own module with its own random seed (ground.js,
+  // buildings.js, clutter.js); the layout keeps them off each other.
+  const layout = createLayout(world);
+  const ctx = { lib, layout, colliders, animated, lights };
+  buildGround(scene, world, ctx);
+  buildBuildings(scene, world, ctx);
 
   // ---------- lamps ----------
   const lampPost = new THREE.MeshStandardMaterial({ color: 0x111216, roughness: 0.5, metalness: 0.8 });
@@ -269,6 +81,8 @@ export function buildWorld(scene, world, assets = null) {
       mote.material.opacity = 0.25 + 0.45 * (0.5 + 0.5 * Math.sin(t * 0.9 + phase));
     });
   }
+
+  buildClutter(scene, world, ctx);
 
   return {
     colliders,

@@ -12,6 +12,12 @@ Options:
     --blend FILE     also save the generated scene as a .blend you can open and edit
     --preview DIR    render a Cycles preview PNG of every asset (slow-ish, CPU)
     --only a,b       preview only these assets
+    --no-sky         keep the existing sky.jpg instead of rendering it again
+    --no-bake        keep the existing baked textures in tex/ instead of baking again
+
+Models go to <out>/<group>.glb (characters, city, ground, buildings, clutter);
+the sky and baked textures go to <out>/tex/. manifest.json lists them all with
+content hashes, so browsers cache them until they change.
 
 Every asset has a triangle budget. The build fails if one is exceeded, so the
 world stays light enough to run well in a browser on modest hardware.
@@ -30,7 +36,7 @@ sys.path.insert(0, str(HERE))
 import bpy  # noqa: E402
 from mathutils import Vector  # noqa: E402
 
-from hmkit import architecture, characters, core, props  # noqa: E402
+from hmkit import architecture, buildings, characters, clutter, core, ground, props, sky  # noqa: E402
 
 # Triangle budgets per asset (a whole asset, all its parts). The full city is
 # drawn at once, so these add up: keep the total under ~250k triangles.
@@ -52,6 +58,9 @@ BUDGETS = {
     "tower_crown": 1200,
     **{f"curio_{k}": 3500 for k in props.CURIOSITY_KINDS},
     **{f"item_{k}": 900 for k in props.ITEM_KINDS},
+    **ground.BUDGETS,
+    **buildings.BUDGETS,
+    **clutter.BUDGETS,
 }
 TOTAL_BUDGET = 260000
 MAX_FILE_MB = 6.0
@@ -64,27 +73,45 @@ def parse_args():
     ap.add_argument("--blend", default=None)
     ap.add_argument("--preview", default=None)
     ap.add_argument("--only", default=None)
+    ap.add_argument("--no-sky", action="store_true")
+    ap.add_argument("--no-bake", action="store_true")
     return ap.parse_args(argv)
 
 
-def build():
+def build(tex_dir, bake=True):
     core.reset_scene()
     masonry, masonry_n = core.masonry_textures()
     hammered = core.hammered_textures()
-    chars = core.collection("characters")
-    city = core.collection("city")
-    roots = {
-        "knight": characters.build_knight(chars, hammered),
-        "traveller": characters.build_traveller(chars),
+    kit = {"masonry": masonry, "masonry_n": masonry_n, "hammered": hammered, "tex_dir": tex_dir}
+    if bake:
+        tex_dir.mkdir(parents=True, exist_ok=True)
+        for mod in (ground, buildings, clutter):
+            for name, path in mod.bake_textures(tex_dir).items():
+                print(f"  baked {name}: {Path(path).name}")
+    colls = {name: core.collection(name) for name in ("characters", "city", "ground", "buildings", "clutter")}
+    groups = {
+        "characters": {
+            "knight": characters.build_knight(colls["characters"], hammered),
+            "traveller": characters.build_traveller(colls["characters"]),
+        },
+        "city": {**architecture.build_all(colls["city"], masonry, masonry_n, hammered), **props.build_all(colls["city"], masonry, masonry_n)},
+        "ground": ground.build_all(colls["ground"], kit),
+        "buildings": buildings.build_all(colls["buildings"], kit),
+        "clutter": clutter.build_all(colls["clutter"], kit),
     }
-    roots.update(architecture.build_all(city, masonry, masonry_n, hammered))
-    roots.update(props.build_all(city, masonry, masonry_n))
+    roots, where = {}, {}
+    for group, made in groups.items():
+        for name, root in made.items():
+            if name in roots:
+                raise SystemExit(f"two assets are named {name}")
+            roots[name] = root
+            where[name] = group
     # Every root sits at the origin (the client places copies itself and
     # ignores the root's own transform); hm_index keeps the build order.
     for i, (name, root) in enumerate(roots.items()):
         root.location = core.to_bl((0, 0, 0))
         root["hm_index"] = i
-    return roots, {"characters": chars, "city": city}
+    return roots, {g: colls[g] for g, made in groups.items() if made}, where
 
 
 def check_budgets(roots):
@@ -116,6 +143,15 @@ def export(colls, roots, out):
             raise SystemExit(f"{path.name} is {mb:.1f} MB, over the {MAX_FILE_MB} MB limit")
         files[name] = {"url": f"assets/{path.name}?v={hashlib.sha1(data).hexdigest()[:10]}", "bytes": len(data)}
     return files
+
+
+def texture_files(tex_dir):
+    out = {}
+    for path in sorted(tex_dir.glob("*")) if tex_dir.exists() else []:
+        if path.suffix.lower() in (".jpg", ".jpeg", ".png", ".webp"):
+            data = path.read_bytes()
+            out[path.stem] = {"url": f"assets/tex/{path.name}?v={hashlib.sha1(data).hexdigest()[:10]}", "bytes": len(data)}
+    return out
 
 
 def preview(roots, names, outdir):
@@ -175,7 +211,9 @@ def preview(roots, names, outdir):
 def main():
     args = parse_args()
     t0 = time.time()
-    roots, colls = build()
+    out = Path(args.out)
+    tex_dir = out / "tex"
+    roots, colls, where = build(tex_dir, bake=not args.no_bake)
     report, total, over = check_budgets(roots)
     width = max(len(n) for n in report)
     for name, r in report.items():
@@ -183,19 +221,30 @@ def main():
     print(f"  {'TOTAL':<{width}}  {total:>6} / {TOTAL_BUDGET}")
     if over:
         raise SystemExit("Over budget:\n  " + "\n  ".join(over))
-    out = Path(args.out)
     files = export(colls, roots, out)
+    for stale in out.glob("*.glb"):
+        if stale.stem not in files:
+            stale.unlink()
+    if not args.no_sky:
+        tex_dir.mkdir(parents=True, exist_ok=True)
+        t1 = time.time()
+        sky.render_sky(tex_dir / "sky.jpg")
+        print(f"  rendered sky.jpg in {time.time() - t1:.1f}s")
+    textures = texture_files(tex_dir)
     manifest = {
         "generator": "blender/build.py",
         "blender": bpy.app.version_string,
         "files": {k: v["url"] for k, v in files.items()},
         "bytes": {k: v["bytes"] for k, v in files.items()},
-        "assets": {n: {"file": "characters" if n in ("knight", "traveller") else "city", "triangles": r["triangles"]} for n, r in report.items()},
+        "assets": {n: {"file": where[n], "triangles": r["triangles"]} for n, r in report.items()},
         "totalTriangles": total,
+        "textures": {k: v["url"] for k, v in textures.items()},
+        "textureBytes": {k: v["bytes"] for k, v in textures.items()},
     }
     (out / "manifest.json").write_text(json.dumps(manifest, indent=2) + "\n")
     for k, v in files.items():
         print(f"  wrote {k}.glb  {v['bytes'] / 1e6:.2f} MB")
+    print(f"  textures: {len(textures)} files, {sum(v['bytes'] for v in textures.values()) / 1e6:.2f} MB")
     if args.blend:
         bpy.ops.wm.save_as_mainfile(filepath=str(Path(args.blend).resolve()), compress=True)
         print(f"  saved {args.blend}")
