@@ -45,6 +45,7 @@ test('joining requires consent and a real name; then the world is sent', async (
   assert.equal(welcome.you.name, 'Vesper');
   assert.ok(welcome.world.landmarks.some((l) => l.type === 'cathedral'));
   assert.ok(welcome.world.landmarks.some((l) => l.type === 'shop'));
+  assert.ok(welcome.world.ground.roads.length > 0 && welcome.world.ground.paved.length > 0, 'the street plan reaches the client');
   assert.equal(welcome.atrax.brain, 'dormant');
   assert.ok(welcome.home && Array.isArray(welcome.home.spots));
   assert.ok(welcome.shops.length >= 6);

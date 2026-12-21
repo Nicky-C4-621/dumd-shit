@@ -306,6 +306,7 @@ export class World {
         name: c.name,
         tagline: c.tagline,
         bounds: c.bounds,
+        ground: c.ground,
         spawn: c.spawn,
         landmarks: this.landmarks.map(({ details, ...l }) => l),
         lamps: c.lamps,
