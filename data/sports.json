@@ -1,19 +1,6 @@
 {
- "updated": "2026-12-27T22:19:05.964Z",
+ "updated": "2026-12-28T06:41:20.617Z",
  "events": [
-  {
-   "id": "nhl_2026020614",
-   "cat": "sports",
-   "title": "Blues vs. Rangers",
-   "date": "2026-12-27",
-   "time": "16:00:00",
-   "venue": "Enterprise Center",
-   "city": "St. Louis, MO",
-   "icon": "🏒",
-   "price": null,
-   "url": "https://www.nhl.com/blues/tickets",
-   "source": "NHL schedule"
-  },
   {
    "id": "nhl_2026020671",
    "cat": "sports",
